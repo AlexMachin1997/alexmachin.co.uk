@@ -13,28 +13,28 @@ import styles from './styles/app.css';
 
 export const meta: MetaFunction = ({ location }) => {
 	// Stores the title property, outputted via the <title> tag
-	const title = 'Alex Machin';
+	const title = 'Alex Machin | Front-End Engineer';
 
 	// Add the keywords for the project, this is joined together when outputted e.g. <meta content="hello, goodbye"></meta>
 	const keywords = [
-		'web development',
-		'web app development',
-		'web developer',
-		'website creator',
-		'responsive web design',
+		'front-end engineer',
+		'frontend engineer',
+		'front-end developer',
+		'react developer',
+		'typescript',
+		'react',
+		'next.js',
+		'react native',
+		'vue',
+		'design systems',
+		'accessibility',
+		'data visualisation',
+		'ai-native development',
+		'agentic ui',
+		'claude code',
 		'web developer portfolio',
-		'front end web developer',
-		'web dev',
 		'sheffield',
-		'leeds',
-		'rotherham',
-		'css',
-		'javascript',
-		'express',
-		'graphql',
-		'south yorkshire',
-		'web application',
-		'react'
+		'south yorkshire'
 	];
 
 	// Stores the site url which is prefixed with the current page path e.g.https://www.alexmachin.co.uk/made-up-page
@@ -42,7 +42,7 @@ export const meta: MetaFunction = ({ location }) => {
 
 	// Stores the site description
 	const description =
-		'A passionate and hardworking front-end developer who uses some of the latest web technologies to produce websites and web applications.';
+		'Alex Machin, a Sheffield front-end engineer building fast, accessible, data-rich web and mobile products in React and TypeScript, working AI-natively every day.';
 
 	// Stores the social media image, used in the graph and twitter social objects
 	const socialMediaImageUrl =
