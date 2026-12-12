@@ -17,6 +17,11 @@ module.exports = {
 				yellow: '#FFDC00',
 				black: '#22222c'
 			},
+			// Create new outline (focus ring) properties
+			outlineColor: {
+				yellow: '#FFDC00',
+				black: '#22222c'
+			},
 			// Create new margin properties
 			margin: {
 				auto: 'auto'
