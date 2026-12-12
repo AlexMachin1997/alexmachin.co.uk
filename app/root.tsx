@@ -38,15 +38,12 @@ export const meta: MetaFunction = ({ location }) => {
 	];
 
 	// Stores the site url which is prefixed with the current page path e.g.https://www.alexmachin.co.uk/made-up-page
-	const siteUrl = `https://www.alexmachin.co.uk/${location.pathname}`;
+	// (pathname already starts with "/")
+	const siteUrl = `https://www.alexmachin.co.uk${location.pathname}`;
 
 	// Stores the site description
 	const description =
-		'Alex Machin, a Sheffield front-end engineer building fast, accessible, data-rich web and mobile products in React and TypeScript, working AI-natively every day.';
-
-	// Stores the social media image, used in the graph and twitter social objects
-	const socialMediaImageUrl =
-		'https://pbs.twimg.com/profile_images/1019513514824753153/6x5Yq0s9_400x400.jpg';
+		'Alex Machin, a Sheffield front-end engineer building fast, accessible, data-rich web and mobile products with React and TypeScript, using AI tooling to ship faster.';
 
 	// Main SEO tags object
 	const PrimaryTagsObject = {
@@ -60,17 +57,15 @@ export const meta: MetaFunction = ({ location }) => {
 		'og:type': 'website',
 		'og:url': siteUrl,
 		'og:title': title,
-		'og:description': description,
-		'og:image': socialMediaImageUrl
+		'og:description': description
 	};
 
-	// Twitter object
+	// Twitter object (no image: the old Twitter-hosted profile image no longer loads)
 	const TwitterObject = {
-		'twitter:card': 'summary_large_image',
+		'twitter:card': 'summary',
 		'twitter:url': siteUrl,
 		'twitter:title': title,
-		'twitter:description': description,
-		'twitter:image': socialMediaImageUrl
+		'twitter:description': description
 	};
 
 	return {

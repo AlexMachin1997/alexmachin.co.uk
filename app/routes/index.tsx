@@ -8,12 +8,8 @@ import type { ActionFunction } from '@remix-run/node';
 
 // TODO: Remove these dependencies once I find a better icon alternative
 import { ReactLogo, Github } from 'styled-icons/boxicons-logos';
-import { Expo, Graphql } from 'styled-icons/simple-icons';
-import {
-	TwitterWithCircle as Twitter,
-	InstagramWithCircle as Instagram,
-	LinkedinWithCircle as LinkedIn
-} from 'styled-icons/entypo-social';
+import { Graphql } from 'styled-icons/simple-icons';
+import { LinkedinWithCircle as LinkedIn } from 'styled-icons/entypo-social';
 
 type Strength = {
 	title: string;
@@ -124,11 +120,6 @@ export const loader = async () => {
 			description: 'A cross-platform mobile shopping list app built with React Native and Expo.',
 			imageUrl: '/Shopping-Assistant.png',
 			links: [
-				{
-					icon: 'expo',
-					link: 'https://expo.io/@alexmachin1997/Shopping-List-Assistant',
-					title: 'Expo preview'
-				},
 				{
 					icon: 'react',
 					link: 'https://github.com/AlexMachin1997/Shopping-List-Assistant-With-Expo',
@@ -334,14 +325,6 @@ const Index = () => {
 				);
 			}
 
-			case 'expo': {
-				return (
-					<div className='text-black'>
-						<Expo size='48' />
-					</div>
-				);
-			}
-
 			default: {
 				return null;
 			}
@@ -433,15 +416,19 @@ const Index = () => {
 						</p>
 
 						<p>
-							At Razor I led front-end development of DataQI, their flagship enterprise agentic AI
-							platform: real-time streaming LLM agent chat, data visualisation, and the design
-							system it runs on.
+							Most recently I led front-end development of an enterprise agentic AI platform. I
+							built its real-time streaming chat for LLM agents and its data visualisation, and
+							helped build the React component library behind it.
 						</p>
 
 						<p>
-							I have a deep understanding of the browser and rendering performance, and I engineer
-							AI-natively every day with Claude Code, Cursor and Codex. I&apos;m rigorous about
-							specs, and I own every line I ship.
+							Before that I built a React Native climbing app, Plotly tools for exploring clinical
+							data, and a headless e-commerce PWA.
+						</p>
+
+						<p>
+							I use Claude Code, Cursor and Codex every day to ship faster. I start from a clear
+							spec, back the work with tests, and review everything an agent writes before it ships.
 						</p>
 					</div>
 
@@ -478,6 +465,10 @@ const Index = () => {
 				<div className='mx-auto max-w-[1000px] text-center'>
 					<h2 className='text-3xl font-medium text-black sm:text-4xl'>Projects</h2>
 
+					<p className='mx-auto mt-3 max-w-2xl text-lg text-black'>
+						Side projects I build outside of work to try out new tools. Both are still in progress.
+					</p>
+
 					<ul className='mt-8 grid grid-cols-1 gap-8 md:grid-cols-2'>
 						{projects?.map((project) => (
 							<li className='flex h-full w-full rounded-lg bg-white p-4 sm:p-6' key={project.title}>
@@ -498,10 +489,13 @@ const Index = () => {
 
 										<div>
 											<h4 className='pb-3 text-center text-lg font-bold text-black'>Links</h4>
-											<ul className='grid grid-cols-2 gap-2'>
+											<ul className='flex flex-wrap justify-center gap-2'>
 												{project?.links?.map(
 													(projectLink: ProjectLink, projectLinkIndex: number) => (
-														<li key={`${project.title}-${projectLink.icon}-${projectLinkIndex}`}>
+														<li
+															key={`${project.title}-${projectLink.icon}-${projectLinkIndex}`}
+															className='min-w-[8rem] flex-1'
+														>
 															<a
 																href={projectLink.link}
 																className={`flex min-h-[44px] flex-col items-center justify-center p-2 text-center text-black underline ${focusOnLight}`} // Prev's layout shift when the icons load/render
@@ -660,28 +654,6 @@ const Index = () => {
 								title='GitHub'
 							>
 								<Github size='40' />
-							</a>
-						</li>
-						<li>
-							<a
-								href='https://twitter.com/AlexMachin97'
-								className={`flex h-12 w-12 items-center justify-center text-blue-400 ${focusOnDark}`}
-								rel='noreferrer'
-								aria-label='Twitter'
-								title='Twitter'
-							>
-								<Twitter size='40' />
-							</a>
-						</li>
-						<li>
-							<a
-								href='https://www.instagram.com/alexmachin1997/'
-								className={`flex h-12 w-12 items-center justify-center text-pink-500 ${focusOnDark}`}
-								rel='noreferrer'
-								aria-label='Instagram'
-								title='Instagram'
-							>
-								<Instagram size='40' />
 							</a>
 						</li>
 						<li>
