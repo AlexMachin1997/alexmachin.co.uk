@@ -382,28 +382,28 @@ const Index = () => {
 				</ul>
 
 				<ul className='flex list-none'>
-					<li className='m-4'>
+					<li className='m-2 sm:m-4'>
 						<button
 							type='button'
-							className='cursor-pointer text-2xl font-bold uppercase text-white'
+							className='cursor-pointer text-lg font-bold uppercase text-white sm:text-2xl'
 							onClick={() => scrollTo('About')}
 						>
 							About
 						</button>
 					</li>
-					<li className='m-4'>
+					<li className='m-2 sm:m-4'>
 						<button
 							type='button'
-							className='cursor-pointer text-2xl font-bold uppercase text-white'
+							className='cursor-pointer text-lg font-bold uppercase text-white sm:text-2xl'
 							onClick={() => scrollTo('Projects')}
 						>
 							Projects
 						</button>
 					</li>
-					<li className='m-4'>
+					<li className='m-2 sm:m-4'>
 						<button
 							type='button'
-							className='cursor-pointer text-2xl font-bold uppercase text-white'
+							className='cursor-pointer text-lg font-bold uppercase text-white sm:text-2xl'
 							onClick={() => scrollTo('Contact')}
 						>
 							Contact
