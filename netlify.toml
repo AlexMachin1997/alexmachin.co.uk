@@ -2,6 +2,11 @@
   command = "yarn production"
   publish = "public"
 
+# Pin Node so Netlify changing its default can't silently break the Remix 1 server function.
+# (Remix 1 needs @remix-run/web-fetch 4.4+ on Node 20+, see "resolutions" in package.json.)
+[build.environment]
+  NODE_VERSION = "22"
+
 [dev]
   command = "remix watch"
   port = 3000
