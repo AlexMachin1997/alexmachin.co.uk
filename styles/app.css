@@ -13,21 +13,3 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/*
- * "What I bring" grid: when the last row holds a single card, centre it rather than
- * leaving it stranded on the left. (Tailwind 3.0 has no arbitrary variants for this.)
- */
-@media (min-width: 562px) and (max-width: 1023px) {
-	.strengths-grid > li:last-child:nth-child(odd) {
-		grid-column: 1 / -1;
-		justify-self: center;
-		width: calc(50% - 0.5rem);
-	}
-}
-
-@media (min-width: 1024px) {
-	.strengths-grid > li:last-child:nth-child(3n + 1) {
-		grid-column: 2;
-	}
-}
