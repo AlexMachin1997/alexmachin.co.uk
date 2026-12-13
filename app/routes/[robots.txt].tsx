@@ -1,7 +1,9 @@
 import type { LoaderFunction } from '@remix-run/node';
 
+import { profile } from '~/profile';
+
 // Always the live domain, so Netlify preview URLs never end up in search results
-const domainName = 'https://www.alexmachin.co.uk';
+const domainName = profile.siteOrigin;
 
 export const loader: LoaderFunction = () => {
 	// Allow every crawler everywhere and point them at the sitemap
