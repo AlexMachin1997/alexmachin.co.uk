@@ -62,13 +62,12 @@ export const meta: MetaFunction = ({ location }) => {
 		'og:image:width': '1200',
 		'og:image:height': '630',
 		'og:image:alt': 'Alex Machin, Front-End Engineer',
-		'profile:first_name': 'Alex',
-		'profile:last_name': 'Machin',
 
 		'twitter:card': 'summary_large_image',
 		'twitter:title': title,
 		'twitter:description': description,
-		'twitter:image': shareImageUrl
+		'twitter:image': shareImageUrl,
+		'twitter:image:alt': 'Alex Machin, Front-End Engineer'
 	};
 };
 
@@ -107,7 +106,7 @@ const App = () => {
 	const { GOOGLE_ANALYTICS_TAG_CODE } = useLoaderData<LoaderData>();
 
 	return (
-		<html lang='en'>
+		<html lang='en-GB'>
 			<head>
 				<Meta />
 				<Links />
