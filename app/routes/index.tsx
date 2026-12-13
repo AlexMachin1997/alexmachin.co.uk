@@ -11,6 +11,8 @@ import { ReactLogo, Github } from 'styled-icons/boxicons-logos';
 import { Graphql } from 'styled-icons/simple-icons';
 import { LinkedinWithCircle as LinkedIn } from 'styled-icons/entypo-social';
 
+import { profile } from '~/profile';
+
 type Strength = {
 	title: string;
 	description: string;
@@ -79,22 +81,8 @@ export const loader = async () => {
 		}
 	];
 
-	// The tech I work with day to day
-	const technologies: string[] = [
-		'TypeScript',
-		'React',
-		'Next.js',
-		'React Native / Expo',
-		'Vue / Pinia / Nuxt',
-		'TanStack',
-		'Tailwind CSS',
-		'Storybook',
-		'Plotly',
-		'Vitest',
-		'React Testing Library',
-		'Playwright',
-		'GitHub Actions'
-	];
+	// The tech I work with day to day (shared with the structured data in root.tsx)
+	const technologies: string[] = [...profile.technologies];
 
 	const projects: Project[] = [
 		{
@@ -383,8 +371,10 @@ const Index = () => {
 					<header className='mx-auto max-w-2xl py-6 text-center sm:py-10'>
 						<p className='mb-2 text-lg font-bold text-black'>Hi, I&apos;m</p>
 						{/* The name is the h1 so searches for "Alex Machin" match the page's main heading */}
-						<h1 className='text-4xl font-bold leading-tight text-black sm:text-5xl'>Alex Machin</h1>
-						<p className='mt-3 text-xl font-bold text-black sm:text-2xl'>Front-End Engineer</p>
+						<h1 className='text-4xl font-bold leading-tight text-black sm:text-5xl'>
+							{profile.name}
+						</h1>
+						<p className='mt-3 text-xl font-bold text-black sm:text-2xl'>{profile.jobTitle}</p>
 						<p className='mt-1 text-lg text-gray-700 sm:text-xl'>
 							React, TypeScript &amp; AI-Native Development
 						</p>
@@ -638,7 +628,7 @@ const Index = () => {
 					<ul className='flex justify-around gap-2'>
 						<li>
 							<a
-								href='https://github.com/AlexMachin1997'
+								href={profile.links.github}
 								className={`flex h-12 w-12 items-center justify-center text-white ${focusOnDark}`}
 								rel='noreferrer'
 								aria-label='GitHub'
@@ -649,7 +639,7 @@ const Index = () => {
 						</li>
 						<li>
 							<a
-								href='https://www.linkedin.com/in/alex-machin/'
+								href={profile.links.linkedin}
 								className={`flex h-12 w-12 items-center justify-center text-sky-500 ${focusOnDark}`}
 								rel='noreferrer'
 								aria-label='LinkedIn'
