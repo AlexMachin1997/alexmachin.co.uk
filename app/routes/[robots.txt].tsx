@@ -1,22 +1,13 @@
-import type { ActionFunction } from '@remix-run/node';
+import type { LoaderFunction } from '@remix-run/node';
 
-import getDomainUrl from '~/utils/getDomainUrl.server';
+// Always the live domain, so Netlify preview URLs never end up in search results
+const domainName = 'https://www.alexmachin.co.uk';
 
-export const loader: ActionFunction = ({ request }) => {
-	// Get the domain name for the page request
-	const domainName = getDomainUrl(request);
-
-	// handle "GET" request
-	// set up our text content that will be returned in the response
-	const robotText = `
-    User-agent: Googlebot
-    Disallow: /nogooglebot/
-
-    User-agent: *
-    Allow: /
-
-    Sitemap: ${domainName}/sitemap.xml
-    `;
+export const loader: LoaderFunction = () => {
+	// Allow every crawler everywhere and point them at the sitemap
+	const robotText = ['User-agent: *', 'Allow: /', '', `Sitemap: ${domainName}/sitemap.xml`, ''].join(
+		'\n'
+	);
 
 	// return the text content, a status 200 success response, and set the content type to text/plain
 	return new Response(robotText, {

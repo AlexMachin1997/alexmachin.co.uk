@@ -381,11 +381,11 @@ const Index = () => {
 			>
 				<div className='mx-auto max-w-[1000px]'>
 					<header className='mx-auto max-w-2xl py-6 text-center sm:py-10'>
-						<p className='mb-2 text-lg font-bold text-black'>Hi, I&apos;m Alex Machin</p>
-						<h1 className='text-4xl font-bold leading-tight text-black sm:text-5xl'>
-							Front-End Engineer
-						</h1>
-						<p className='mt-3 text-xl text-gray-700 sm:text-2xl'>
+						<p className='mb-2 text-lg font-bold text-black'>Hi, I&apos;m</p>
+						{/* The name is the h1 so searches for "Alex Machin" match the page's main heading */}
+						<h1 className='text-4xl font-bold leading-tight text-black sm:text-5xl'>Alex Machin</h1>
+						<p className='mt-3 text-xl font-bold text-black sm:text-2xl'>Front-End Engineer</p>
+						<p className='mt-1 text-lg text-gray-700 sm:text-xl'>
 							React, TypeScript &amp; AI-Native Development
 						</p>
 						<div className='mt-6 flex flex-wrap justify-center gap-3'>
@@ -409,36 +409,27 @@ const Index = () => {
 					<h2 className='mb-5 text-center text-3xl font-medium text-black sm:text-4xl'>About Me</h2>
 
 					<div className='mx-auto max-w-2xl space-y-5 text-lg text-black'>
+						{/* Kept deliberately evergreen: no employers, dates or tech lists, so it doesn't need updating with the CV */}
 						<p>
-							I&apos;m a front-end engineer from Sheffield with {yearsSinceIStartedWebDevelopment}+
-							years&apos; experience building fast, accessible, data-rich web and mobile products in
-							React, TypeScript, Vue and React Native.
+							I&apos;m a front-end engineer based in Sheffield with{' '}
+							{yearsSinceIStartedWebDevelopment}+ years&apos; experience. I build fast, accessible
+							web and mobile interfaces, and I especially enjoy design systems and data-heavy UIs.
 						</p>
 
 						<p>
-							Most recently I led front-end development of an enterprise agentic AI platform. I
-							built its real-time streaming chat for LLM agents and its data visualisation, and
-							helped build the React component library behind it.
-						</p>
-
-						<p>
-							Before that I built a React Native climbing app, Plotly tools for exploring clinical
-							data, and a headless e-commerce PWA.
-						</p>
-
-						<p>
-							I use Claude Code, Cursor and Codex every day to ship faster. I start from a clear
-							spec, back the work with tests, and review everything an agent writes before it ships.
+							I like turning designs into components that are a pleasure to reuse. I use AI tooling
+							every day to move faster, with clear specs and tests to make sure the work holds up.
 						</p>
 					</div>
 
 					<h3 className='mt-12 mb-6 text-center text-2xl font-bold text-black'>What I bring</h3>
 
-					<ul className='flex flex-wrap justify-center gap-4'>
+					{/* "strengths-grid" (styles/app.css) centres a lone card on the last row */}
+					<ul className='strengths-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
 						{strengths?.map((strength) => (
 							<li
 								key={strength.title}
-								className='w-full rounded-lg border-2 border-gray-200 p-5 text-left sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]'
+								className='rounded-lg border-2 border-gray-200 p-5 text-left'
 							>
 								<h4 className='mb-2 text-xl font-bold text-black'>{strength.title}</h4>
 								<p className='text-base text-gray-700'>{strength.description}</p>
@@ -498,7 +489,7 @@ const Index = () => {
 														>
 															<a
 																href={projectLink.link}
-																className={`flex min-h-[44px] flex-col items-center justify-center p-2 text-center text-black underline ${focusOnLight}`} // Prev's layout shift when the icons load/render
+																className={`flex min-h-[44px] flex-col items-center justify-center p-2 text-center font-bold text-black underline ${focusOnLight}`} // Prev's layout shift when the icons load/render
 															>
 																{getIcon(projectLink.icon)}
 																{projectLink.title}

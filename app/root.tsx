@@ -11,82 +11,70 @@ import {
 } from '@remix-run/react';
 import styles from './styles/app.css';
 
+const siteOrigin = 'https://www.alexmachin.co.uk';
+const title = 'Alex Machin | Front-End Engineer in Sheffield';
+const description =
+	'Alex Machin is a front-end engineer in Sheffield, building fast, accessible web and mobile interfaces with React and TypeScript.';
+// 1200x630 card used when the site is shared on LinkedIn, Slack, WhatsApp etc.
+const shareImageUrl = `${siteOrigin}/social-card.png`;
+
+// Structured data so search engines know this page is about a person (name, role, profiles)
+const personJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Alex Machin',
+	url: `${siteOrigin}/`,
+	image: shareImageUrl,
+	jobTitle: 'Front-End Engineer',
+	address: { '@type': 'PostalAddress', addressLocality: 'Sheffield', addressCountry: 'GB' },
+	knowsAbout: [
+		'Front-end development',
+		'React',
+		'TypeScript',
+		'React Native',
+		'Vue',
+		'Design systems',
+		'Accessibility',
+		'Data visualisation'
+	],
+	sameAs: ['https://github.com/AlexMachin1997', 'https://www.linkedin.com/in/alex-machin/']
+};
+
 export const meta: MetaFunction = ({ location }) => {
-	// Stores the title property, outputted via the <title> tag
-	const title = 'Alex Machin | Front-End Engineer';
-
-	// Add the keywords for the project, this is joined together when outputted e.g. <meta content="hello, goodbye"></meta>
-	const keywords = [
-		'front-end engineer',
-		'frontend engineer',
-		'front-end developer',
-		'react developer',
-		'typescript',
-		'react',
-		'next.js',
-		'react native',
-		'vue',
-		'design systems',
-		'accessibility',
-		'data visualisation',
-		'ai-native development',
-		'agentic ui',
-		'claude code',
-		'web developer portfolio',
-		'sheffield',
-		'south yorkshire'
-	];
-
-	// Stores the site url which is prefixed with the current page path e.g.https://www.alexmachin.co.uk/made-up-page
 	// (pathname already starts with "/")
-	const siteUrl = `https://www.alexmachin.co.uk${location.pathname}`;
-
-	// Stores the site description
-	const description =
-		'Alex Machin, a Sheffield front-end engineer building fast, accessible, data-rich web and mobile products with React and TypeScript, using AI tooling to ship faster.';
-
-	// Main SEO tags object
-	const PrimaryTagsObject = {
-		title,
-		description,
-		keywords: keywords.join(' ,')
-	};
-
-	// Open Graph / Facebook object
-	const OpenGraphObject = {
-		'og:type': 'website',
-		'og:url': siteUrl,
-		'og:title': title,
-		'og:description': description
-	};
-
-	// Twitter object (no image: the old Twitter-hosted profile image no longer loads)
-	const TwitterObject = {
-		'twitter:card': 'summary',
-		'twitter:url': siteUrl,
-		'twitter:title': title,
-		'twitter:description': description
-	};
+	const pageUrl = `${siteOrigin}${location.pathname}`;
 
 	return {
-		// Base html meta tags
 		charset: 'utf-8',
 		viewport: 'width=device-width,initial-scale=1',
-		'lag:': 'en',
-		'application-name': 'Alex Machin Portfolio',
+		title,
+		description,
+		author: 'Alex Machin',
 
-		// Add the Primary tags object properties
-		...PrimaryTagsObject,
+		// Open Graph, used by LinkedIn, Facebook, Slack, WhatsApp etc.
+		'og:type': 'profile',
+		'og:site_name': 'Alex Machin',
+		'og:locale': 'en_GB',
+		'og:url': pageUrl,
+		'og:title': title,
+		'og:description': description,
+		'og:image': shareImageUrl,
+		'og:image:width': '1200',
+		'og:image:height': '630',
+		'og:image:alt': 'Alex Machin, Front-End Engineer',
+		'profile:first_name': 'Alex',
+		'profile:last_name': 'Machin',
 
-		// Add the Open Graph meta properties, this is used by social sites such as Facebook
-		...OpenGraphObject,
-
-		// Add the the Twitter object properties
-		...TwitterObject
+		'twitter:card': 'summary_large_image',
+		'twitter:title': title,
+		'twitter:description': description,
+		'twitter:image': shareImageUrl
 	};
 };
 
 export const links: LinksFunction = () => [
+	// One canonical address, so search engines don't split the page between www/non-www or trailing variants
+	{ rel: 'canonical', href: `${siteOrigin}/` },
 	{ rel: 'stylesheet preload', href: styles, as: 'style' },
 	{
 		rel: 'preconnect',
@@ -123,6 +111,11 @@ const App = () => {
 			<head>
 				<Meta />
 				<Links />
+				<script
+					type='application/ld+json'
+					// eslint-disable-next-line react/no-danger
+					dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+				/>
 			</head>
 			<body>
 				{/*

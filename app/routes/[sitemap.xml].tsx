@@ -1,28 +1,18 @@
 import type { LoaderFunction } from '@remix-run/node';
 
-import getDomainUrl from '~/utils/getDomainUrl.server';
+// Always the live domain, so Netlify preview URLs never end up in search results
+const domainName = 'https://www.alexmachin.co.uk';
 
-export const loader: LoaderFunction = ({ request }) => {
-	// Get the domain name for the page request
-	const domainName = getDomainUrl(request);
-
-	// handle "GET" request
-	// set up our text content that will be returned in the response
-	const sitemap = `
-    <urlset
-      xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'
-      xmlns:news='http://www.google.com/schemas/sitemap-news/0.9'
-      xmlns:xhtml='http://www.w3.org/1999/xhtml'
-      xmlns:mobile='http://www.google.com/schemas/sitemap-mobile/1.0'
-      xmlns:image='http://www.google.com/schemas/sitemap-image/1.1'
-      xmlns:video='http://www.google.com/schemas/sitemap-video/1.1'
-    >
-      <url>
-        <loc>${domainName}/</loc>
-        <changefreq>daily</changefreq>
-        <priority>0.7</priority>
-      </url>
-    </urlset>
+export const loader: LoaderFunction = () => {
+	// A single-page site, so the sitemap only lists the home page
+	const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url>
+		<loc>${domainName}/</loc>
+		<changefreq>monthly</changefreq>
+		<priority>1.0</priority>
+	</url>
+</urlset>
 `;
 
 	// return the text content, a status 200 success response, and set the content type to application/xml
