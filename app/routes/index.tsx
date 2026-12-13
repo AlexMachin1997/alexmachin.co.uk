@@ -410,12 +410,18 @@ const Index = () => {
 							I like turning designs into components that are a pleasure to reuse. I use AI tooling
 							every day to move faster, with clear specs and tests to make sure the work holds up.
 						</p>
+
+						<p>
+							I&apos;m a front-end specialist, but I&apos;m comfortable across the stack in Node.js,
+							with Express, NestJS and GraphQL, and I&apos;m open to full-stack roles alongside
+							experienced back-end engineers. Outside work I&apos;m usually building side projects
+							to try out new tools.
+						</p>
 					</div>
 
 					<h3 className='mt-12 mb-6 text-center text-2xl font-bold text-black'>What I bring</h3>
 
-					{/* "strengths-grid" (styles/app.css) centres a lone card on the last row */}
-					<ul className='strengths-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+					<ul className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
 						{strengths?.map((strength) => (
 							<li
 								key={strength.title}
