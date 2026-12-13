@@ -1,3 +1,15 @@
+/*
+ * Signika, self-hosted. Only the nav logo uses it (bold), so only the 700 weight ships.
+ * Self-hosting removes a render-blocking third-party stylesheet. Licence: public/fonts/Signika-OFL.txt
+ */
+@font-face {
+	font-family: 'Signika';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('/fonts/signika-latin-700-normal.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

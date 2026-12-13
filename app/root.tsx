@@ -18,26 +18,47 @@ const description =
 // 1200x630 card used when the site is shared on LinkedIn, Slack, WhatsApp etc.
 const shareImageUrl = `${siteOrigin}/social-card.png`;
 
-// Structured data so search engines know this page is about a person (name, role, profiles)
-const personJsonLd = {
+// Structured data (Google Search Central):
+// - WebSite: states the preferred site name shown in search results
+// - ProfilePage + Person: tells search engines this page is about Alex, and links his other profiles
+const structuredData = {
 	'@context': 'https://schema.org',
-	'@type': 'Person',
-	name: 'Alex Machin',
-	url: `${siteOrigin}/`,
-	image: shareImageUrl,
-	jobTitle: 'Front-End Engineer',
-	address: { '@type': 'PostalAddress', addressLocality: 'Sheffield', addressCountry: 'GB' },
-	knowsAbout: [
-		'Front-end development',
-		'React',
-		'TypeScript',
-		'React Native',
-		'Vue',
-		'Design systems',
-		'Accessibility',
-		'Data visualisation'
-	],
-	sameAs: ['https://github.com/AlexMachin1997', 'https://www.linkedin.com/in/alex-machin/']
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': `${siteOrigin}/#website`,
+			name: 'Alex Machin',
+			alternateName: 'alexmachin.co.uk',
+			url: `${siteOrigin}/`
+		},
+		{
+			'@type': 'ProfilePage',
+			'@id': `${siteOrigin}/#profile`,
+			url: `${siteOrigin}/`,
+			name: title,
+			isPartOf: { '@id': `${siteOrigin}/#website` },
+			mainEntity: {
+				'@type': 'Person',
+				'@id': `${siteOrigin}/#alex`,
+				name: 'Alex Machin',
+				description,
+				image: shareImageUrl,
+				jobTitle: 'Front-End Engineer',
+				address: { '@type': 'PostalAddress', addressLocality: 'Sheffield', addressCountry: 'GB' },
+				knowsAbout: [
+					'Front-end development',
+					'React',
+					'TypeScript',
+					'React Native',
+					'Vue',
+					'Design systems',
+					'Accessibility',
+					'Data visualisation'
+				],
+				sameAs: ['https://github.com/AlexMachin1997', 'https://www.linkedin.com/in/alex-machin/']
+			}
+		}
+	]
 };
 
 export const meta: MetaFunction = ({ location }) => {
@@ -50,6 +71,8 @@ export const meta: MetaFunction = ({ location }) => {
 		title,
 		description,
 		author: 'Alex Machin',
+		// Colours the browser UI on mobile to match the nav bar
+		'theme-color': '#22222c',
 
 		// Open Graph, used by LinkedIn, Facebook, Slack, WhatsApp etc.
 		'og:type': 'profile',
@@ -74,22 +97,19 @@ export const meta: MetaFunction = ({ location }) => {
 export const links: LinksFunction = () => [
 	// One canonical address, so search engines don't split the page between www/non-www or trailing variants
 	{ rel: 'canonical', href: `${siteOrigin}/` },
+	// Icons: browsers, Google Search results (needs 48px+), and home-screen shortcuts
+	{ rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+	{ rel: 'icon', href: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
+	{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
+	{ rel: 'manifest', href: '/site.webmanifest' },
 	{ rel: 'stylesheet preload', href: styles, as: 'style' },
+	// Self-hosted Signika for the nav logo (see styles/app.css), preloaded because it's above the fold
 	{
-		rel: 'preconnect',
-		href: 'https://fonts.googleapis.com',
-		as: 'style'
-	},
-	{
-		rel: 'preconnect',
-		href: 'https://fonts.gstatic.com',
-		crossOrigin: 'anonymous',
-		as: 'style'
-	},
-	{
-		rel: 'stylesheet',
-		href: 'https://fonts.googleapis.com/css2?family=Signika:wght@300;400;700&display=swap',
-		as: 'style'
+		rel: 'preload',
+		href: '/fonts/signika-latin-700-normal.woff2',
+		as: 'font',
+		type: 'font/woff2',
+		crossOrigin: 'anonymous'
 	}
 ];
 
@@ -113,7 +133,7 @@ const App = () => {
 				<script
 					type='application/ld+json'
 					// eslint-disable-next-line react/no-danger
-					dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+					dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
 				/>
 			</head>
 			<body>
