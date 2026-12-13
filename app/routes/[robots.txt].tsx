@@ -5,9 +5,13 @@ const domainName = 'https://www.alexmachin.co.uk';
 
 export const loader: LoaderFunction = () => {
 	// Allow every crawler everywhere and point them at the sitemap
-	const robotText = ['User-agent: *', 'Allow: /', '', `Sitemap: ${domainName}/sitemap.xml`, ''].join(
-		'\n'
-	);
+	const robotText = [
+		'User-agent: *',
+		'Allow: /',
+		'',
+		`Sitemap: ${domainName}/sitemap.xml`,
+		''
+	].join('\n');
 
 	// return the text content, a status 200 success response, and set the content type to text/plain
 	return new Response(robotText, {
