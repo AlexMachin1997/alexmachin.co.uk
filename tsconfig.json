@@ -15,6 +15,7 @@
       "~/*": ["./app/*"]
     },
     "noEmit": true,
+    "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "allowJs": true
   }
