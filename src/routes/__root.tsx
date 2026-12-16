@@ -45,7 +45,7 @@ const structuredData = {
 
 const { title, description, shareImage } = profile;
 
-// Read at build time. Local and E2E builds don't set it, so they leave GA out.
+// Read at build time and only set for production deploys, so previews and local builds leave GA out
 const googleAnalyticsTagCode = import.meta.env.GOOGLE_ANALYTICS_TAG_CODE;
 
 const RootDocument = ({ children }: { children: ReactNode }) => (
@@ -54,7 +54,7 @@ const RootDocument = ({ children }: { children: ReactNode }) => (
 			<HeadContent />
 		</head>
 		<body>
-			{import.meta.env.PROD && googleAnalyticsTagCode !== undefined && (
+			{import.meta.env.PROD && googleAnalyticsTagCode && (
 				<>
 					<script
 						async

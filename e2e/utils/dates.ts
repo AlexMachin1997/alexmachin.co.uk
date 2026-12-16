@@ -1,7 +1,7 @@
 /**
  * The two values on the page that depend on today's date, worked out with the same rules as the
- * home route's loader. Written again here rather than imported: the loader is Remix code that the
- * migration replaces, and the suite has to outlive it.
+ * site (src/utils/dateDrivenValues.ts). Written again here rather than imported, so a bug in the
+ * site's rule can't also hide in the expected values.
  */
 
 // First web development job: August 2019 (month is 0-based)
