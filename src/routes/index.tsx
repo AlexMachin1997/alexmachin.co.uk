@@ -190,7 +190,7 @@ const Index = () => {
 					<h2 className='text-center text-3xl font-medium text-black sm:text-4xl'>Contact</h2>
 
 					<p className='mt-3 mb-6 text-center text-lg text-black'>
-						Open to new roles? Get in touch on LinkedIn.
+						Want to connect or chat about a project ? Get in touch via LinkedIn.
 					</p>
 
 					<div className='flex justify-center'>

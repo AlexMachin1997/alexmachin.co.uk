@@ -110,6 +110,7 @@ export default [
 			'test-results/**',
 			'playwright-report/**',
 			'e2e/**',
+			'./.claude/',
 			'playwright.config.ts',
 			'src/routeTree.gen.ts'
 		]

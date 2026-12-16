@@ -1,9 +1,9 @@
 <h1 align="center">
-    <img alt="Remix Logo" title="Remix logo" src=".github/logo.png" width="150px" />
+    <img alt="Alex Machin logo" title="Alex Machin logo" src=".github/logo.png" width="150px" />
 </h1>
 
 <h2 align="center">
-	Portfolio Website 🚀
+	Portfolio Website
 </h2>
 
 <h3 align="center">
@@ -11,99 +11,97 @@
     <img alt="Last commit" src="https://img.shields.io/github/last-commit/AlexMachin1997/alexmachin.co.uk.svg">
   </a>
 
-  <a href="https://github.com/AlexMachin1997/alexmachin.co.uk/blob/master/LICENSE.md" target="_blank">
-    <img alt="MIT License" src="https://img.shields.io/github/license/AlexMachin1997/alexmachin.co.uk">
+  <a href="https://github.com/AlexMachin1997/alexmachin.co.uk/actions/workflows/linting-action.yml" target="_blank">
+    <img alt="Lint, format and type-check status" src="https://github.com/AlexMachin1997/alexmachin.co.uk/actions/workflows/linting-action.yml/badge.svg">
   </a>
-
-  <img alt="Linting status" src="https://github.com/AlexMachin1997/alexmachin.co.uk/workflows/Application%20Linting/badge.svg">
 
   <a href="https://app.netlify.com/sites/cranky-neumann-c471b4/deploys" target="_blank">
     <img src="https://api.netlify.com/api/v1/badges/9aba6ab8-7c62-44c1-be85-409199ddfdec/deploy-status" alt="Netlify Deployment Status">
   </a>
-
-  <a href="https://styled-components.com/" target="_blank">
-    <img src="https://img.shields.io/badge/style-%F0%9F%92%85%20styled--components-orange.svg?colorB=daa357&colorA=db748e" alt="Made with Styled-Components">
-  </a>
-
 </h3>
 
 ## About the project
 
-This is the repository for my personal portfolio website, it was built using a blazing fast framework known as Remix.
+This is the repository for my portfolio site, [alexmachin.co.uk](https://www.alexmachin.co.uk).
 
-A screenshot of my portfolio can be seen below.
+It's built with [TanStack Start](https://tanstack.com/start) and prerendered to static HTML at build time. Netlify serves the files from its CDN, so no server code runs when someone visits. The two values that depend on today's date, my years of experience and the footer year, are worked out again in the browser so they stay current without a rebuild.
 
 <h3 align="left">
-    <img alt="Portfolio Screenshot" src="./.github/screenshot.png" width="500px" />
+    <img alt="Portfolio screenshot" src="./.github/screenshot.png" width="500px" />
 </h3>
 
-## README contents
+## Technologies used
 
-As part of the README file it will describe and explain the following sections:
+### Core dependencies
 
-- Technologies used
-- Getting Started
-- Contributing
-- Project Information
+- [@tanstack/react-start](https://www.npmjs.com/package/@tanstack/react-start)
+- [@tanstack/react-router](https://www.npmjs.com/package/@tanstack/react-router)
+- [react](https://www.npmjs.com/package/react) and [react-dom](https://www.npmjs.com/package/react-dom) (React 19)
 
-## Technologies used:
+### Development dependencies
 
-### Core Dependencies
-
-- [@netlify/functions](https://github.com/netlify/functions.netlify.com)
-- [@remix-run/netlify](https://www.npmjs.com/package/@remix-run/netlify)
-- [@remix-run/node](https://www.npmjs.com/package/@remix-run/node)
-- [@remix-run/react](https://www.npmjs.com/package/@remix-run/react)
-- [react](https://www.npmjs.com/package/react)
-- [react-dom](https://www.npmjs.com/package/react-dom)
-- [styled-components](https://www.npmjs.com/package/styled-components)
-- [styled-icons](https://www.npmjs.com/package/styled-icons)
-
-### Development Dependencies
-
-- [cross-env](https://www.npmjs.com/package/cross-env)
-- [@remix-run/dev](https://www.npmjs.com/package/@remix-run/dev)
-- [@remix-run/eslint-config](https://www.npmjs.com/package/@remix-run/eslint-config)
-- [@types/react](https://www.npmjs.com/package/@types/react)
-- [@types/react-dom](https://www.npmjs.com/package/@types/react-dom)
-- [@types/styled-components](https://www.npmjs.com/package/@types/styled-components)
-- [autoprefixer](https://www.npmjs.com/package/autoprefixer)
-- [concurrently](https://www.npmjs.com/package/concurrently)
-- [eslint](https://www.npmjs.com/package/eslint)
-- [eslint-config-airbnb](https://www.npmjs.com/package/eslint-config-airbnb)
-- [eslint-config-prettier](https://www.npmjs.com/package/eslint-config-prettier)
-- [eslint-plugin-import](https://www.npmjs.com/package/eslint-plugin-import)
-- [eslint-plugin-jsx-a11y](https://www.npmjs.com/package/eslint-plugin-jsx-a11y)
-- [eslint-plugin-prettier](https://www.npmjs.com/package/eslint-plugin-prettier)
-- [eslint-plugin-react](https://www.npmjs.com/package/eslint-plugin-react)
-- [eslint-plugin-react-hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks)
-- [postcss](https://www.npmjs.com/package/postcss)
-- [prettier](https://www.npmjs.com/package/prettier)
-- [prettier-plugin-tailwindcss](https://www.npmjs.com/package/prettier-plugin-tailwindcss)
-- [tailwindcss](https://www.npmjs.com/package/tailwindcss)
+- [vite](https://www.npmjs.com/package/vite) with [@vitejs/plugin-react](https://www.npmjs.com/package/@vitejs/plugin-react)
+- [tailwindcss](https://www.npmjs.com/package/tailwindcss) v4 with [@tailwindcss/vite](https://www.npmjs.com/package/@tailwindcss/vite)
 - [typescript](https://www.npmjs.com/package/typescript)
+- [eslint](https://www.npmjs.com/package/eslint) 9 and [prettier](https://www.npmjs.com/package/prettier) 3
+- [@playwright/test](https://www.npmjs.com/package/@playwright/test) for the end-to-end tests
+- [serve](https://www.npmjs.com/package/serve) to preview the production build
+
+The full list is in `package.json`.
 
 ## Getting started
 
-- Clone the project to your development environment by using `git clone https://github.com/AlexMachin1997/alexmachin.co.uk.git`
+You need Node 24 (see `.nvmrc`).
 
-- Install all dependencies by running `npm install`
+```bash
+git clone https://github.com/AlexMachin1997/alexmachin.co.uk.git
+cd alexmachin.co.uk
+npm install
+npm run dev
+```
+
+The dev server runs at http://localhost:3000.
+
+### Scripts
+
+| Script                 | What it does                                                                |
+| ---------------------- | --------------------------------------------------------------------------- |
+| `npm run dev`          | Starts the Vite dev server on port 3000                                     |
+| `npm run build`        | Builds and prerenders the site into `dist/client`                           |
+| `npm run preview`      | Builds, then serves `dist/client` on port 4173, the same files Netlify gets |
+| `npm run test:e2e`     | Builds and runs the Playwright tests against the built site                 |
+| `npm run lint`         | Runs ESLint (`lint:fix` fixes what it can)                                  |
+| `npm run format:check` | Checks formatting with Prettier (`format` rewrites the files)               |
+| `npm run typecheck`    | Type-checks the app with `tsc`                                              |
+
+CI runs `lint`, `format:check` and `typecheck` on every push and pull request.
+
+### Project layout
+
+- `src/routes` holds the pages. `index.tsx` is the home page, and `robots[.]txt.ts` and `sitemap[.]xml.ts` become static files at build time.
+- `src/content` holds the projects, strengths and nav links shown on the page.
+- `src/profile.ts` holds the site's name, description and URL, used for the meta tags, robots.txt and the sitemap.
+- `e2e` holds the Playwright tests and their screenshot baselines.
+
+### Google Analytics
+
+Set `GOOGLE_ANALYTICS_TAG_CODE` in Netlify to load Google Analytics. Only production builds include it: `netlify.toml` clears it for deploy previews and branch deploys, and local builds leave it out.
 
 ## Contributing
 
 ### Reporting issues
 
-If you find any problems while using the application, report them [here](https://github.com/AlexMachin1997/alexmachin.co.uk/issues), and I will address them as quick as I can.
+If you find a problem with the site, report it [here](https://github.com/AlexMachin1997/alexmachin.co.uk/issues) and I'll fix it as soon as I can.
 
 ### Feature requests
 
-If you would like to request features for future versions of the application again, please post them [here](https://github.com/AlexMachin1997/alexmachin.co.uk/issues). When posting ideas ensure the functionality is explained to provide any developers contributing to the project know what to implement.
+To suggest a feature, post it [here](https://github.com/AlexMachin1997/alexmachin.co.uk/issues). Explain what it should do, so anyone picking it up knows what to build.
 
 ### Implementing features
 
-If you would like to implement a feature in the issues list or refactor existing code (Without breaking any existing functionality), feel free to form the repo and submit a [PR](https://github.com/AlexMachin1997/alexmachin.co.uk/pulls) detailing all the changes made.
+To work on an issue or refactor existing code without breaking anything, fork the repo and open a [PR](https://github.com/AlexMachin1997/alexmachin.co.uk/pulls) describing the changes.
 
-## Project Information
+## Project information
 
 ### Author information
 
@@ -114,11 +112,3 @@ If you want to connect with me on my professional social network platforms feel 
 - [LinkedIn](https://www.linkedin.com/in/alex-machin/)
 - [Twitter](https://twitter.com/AlexMachin97)
 - [Instagram](https://www.instagram.com/alexmachin1997/?hl=en)
-
-### Application Versioning
-
-The application is currently at version 2.0.0, with each feature added it will increment based on these [guidelines](https://docs.npmjs.com/about-semantic-versioning)
-
-### Project License information
-
-This project is licensed under the MIT License, for more details about the portfolio refer to the LICENSE.md file located within the project.
