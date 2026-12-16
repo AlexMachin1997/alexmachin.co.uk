@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { profile } from '~/profile';
 
-// Prerendered to a static robots.txt. Always the live domain, so Netlify previews never get indexed.
+// Always the live domain, so Netlify previews never get indexed
 export const Route = createFileRoute('/robots.txt')({
 	server: {
 		handlers: {

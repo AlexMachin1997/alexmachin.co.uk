@@ -45,7 +45,7 @@ const structuredData = {
 
 const { title, description, shareImage } = profile;
 
-// Read at build time from Netlify's environment. Without it (local builds, the E2E suite) GA is left out.
+// Read at build time. Local and E2E builds don't set it, so they leave GA out.
 const googleAnalyticsTagCode = import.meta.env.GOOGLE_ANALYTICS_TAG_CODE;
 
 const RootDocument = ({ children }: { children: ReactNode }) => (
@@ -54,7 +54,6 @@ const RootDocument = ({ children }: { children: ReactNode }) => (
 			<HeadContent />
 		</head>
 		<body>
-			{/* Google Analytics, production builds only. It tracks page views on its own. */}
 			{import.meta.env.PROD && googleAnalyticsTagCode !== undefined && (
 				<>
 					<script

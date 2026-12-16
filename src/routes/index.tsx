@@ -1,187 +1,24 @@
-import type * as React from 'react';
-
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, useHydrated } from '@tanstack/react-router';
 
 import { GitHubIcon } from '~/components/icons/GitHubIcon';
-import { GraphQLIcon } from '~/components/icons/GraphQLIcon';
 import { LinkedInIcon } from '~/components/icons/LinkedInIcon';
-import { ReactLogoIcon } from '~/components/icons/ReactLogoIcon';
-import { useDateDrivenValues } from '~/hooks/useDateDrivenValues';
+import { navLinks } from '~/content/navLinks';
+import { projects } from '~/content/projects';
+import { strengths } from '~/content/strengths';
 import { profile } from '~/profile';
+import { focusOnDark, focusOnLight } from '~/styles/focusStyles';
 import { getDateDrivenValues } from '~/utils/dateDrivenValues';
-import type { DateDrivenValues } from '~/utils/dateDrivenValues.types';
+import { scrollToSection } from '~/utils/scrollToSection';
 
-type Strength = {
-	title: string;
-	description: string;
-};
-
-type ProjectLink = {
-	link: string;
-	icon: string;
-	title: string;
-};
-
-type Project = {
-	title: string;
-	description: string;
-	imageUrl: string;
-	links: ProjectLink[];
-};
-
-type LoaderData = {
-	strengths: Strength[];
-	technologies: string[];
-	// Worked out when the page is prerendered; the browser then recalculates them from today's date
-	buildTimeDateValues: DateDrivenValues;
-	projects: Project[];
-};
-
-const loader = (): LoaderData => {
-	// What I bring to a team
-	const strengths: Strength[] = [
-		{
-			title: 'Front-end architecture',
-			description:
-				'Structuring React, TypeScript and Vue applications so they stay easy to change as they grow, on web and mobile.'
-		},
-		{
-			title: 'Performance',
-			description:
-				'Virtualised rendering and smooth interactions on web and mobile, even with large, variable-height content.'
-		},
-		{
-			title: 'Accessible design systems',
-			description:
-				'WCAG-minded component libraries and design systems, built from Figma designs and documented in Storybook.'
-		},
-		{
-			title: 'Data visualisation',
-			description: 'Charts and data-rich interfaces that stay fast and readable.'
-		},
-		{
-			title: 'Agentic & conversational UI',
-			description: 'Real-time streaming chat interfaces for LLM agents.'
-		},
-		{
-			title: 'AI-native engineering',
-			description:
-				'Claude Code, Cursor and Codex every day, plus my own Claude Code skills that make an agent interrogate a spec before it writes any code.'
-		},
-		{
-			title: 'Testing-first',
-			description: 'Vitest, React Testing Library and Playwright, running in CI/CD.'
-		}
-	];
-
-	// The tech I work with day to day (shared with the structured data in __root.tsx)
-	const technologies: string[] = [...profile.technologies];
-
-	const projects: Project[] = [
-		{
-			title: 'TheOpenMovieDB Clone',
-			description:
-				"An ongoing side project recreating TheMovieDB's web app, with a React front end and a GraphQL API.",
-			imageUrl: '/TheOpenMovieDB.jpg',
-			links: [
-				{
-					icon: 'react',
-					link: 'https://github.com/AlexMachin1997/TheOpenMovieDB-React-Example',
-					title: 'React repository'
-				},
-				{
-					icon: 'graphql',
-					link: 'https://github.com/AlexMachin1997/TheOpenMovieDB-GraphQL-Example',
-					title: 'GraphQL repository'
-				}
-			]
-		},
-		{
-			title: 'Shopping List Assistant',
-			description: 'A cross-platform mobile shopping list app built with React Native and Expo.',
-			imageUrl: '/Shopping-Assistant.png',
-			links: [
-				{
-					icon: 'react',
-					link: 'https://github.com/AlexMachin1997/Shopping-List-Assistant-With-Expo',
-					title: 'React repository'
-				}
-			]
-		}
-	];
-
-	return {
-		strengths,
-		technologies,
-		buildTimeDateValues: getDateDrivenValues(new Date()),
-		projects
-	};
-};
-
-// Shared focus styles, so keyboard users can always see where they are
-const focusOnDark =
-	'focus:outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow';
-const focusOnLight =
-	'focus:outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black';
-
-const navLinks = [
-	{ id: 'About', label: 'About' },
-	{ id: 'Projects', label: 'Projects' },
-	{ id: 'Contact', label: 'Contact' }
-];
+const loader = () => ({ buildTimeDateValues: getDateDrivenValues(new Date()) });
 
 const Index = () => {
-	const scrollTo = (id: string) => {
-		// Attempt to find the element y id
-		const element = document.getElementById(id);
+	const { buildTimeDateValues } = Route.useLoaderData();
 
-		// If the element can be found then scroll that section into view (smoothly, unless the user prefers reduced motion)
-		if (element !== null) {
-			const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-			element.scrollIntoView({
-				behavior: prefersReducedMotion ? 'auto' : 'smooth',
-				block: 'start',
-				inline: 'nearest'
-			});
-		}
-	};
-
-	// Keeps the in-page links working without JavaScript, but uses the scroll helper when it's available
-	const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-		event.preventDefault();
-		scrollTo(id);
-	};
-
-	// Handles the page data setup
-	const { strengths, technologies, buildTimeDateValues, projects } = Route.useLoaderData();
-	const { yearsSinceIStartedWebDevelopment, currentYear } =
-		useDateDrivenValues(buildTimeDateValues);
-
-	// Map the icon name provided to icon
-	const getIcon = (icon: string): React.ReactNode | null => {
-		switch (icon) {
-			case 'graphql': {
-				return (
-					<div className='text-pink-600'>
-						<GraphQLIcon size={48} />
-					</div>
-				);
-			}
-
-			case 'react': {
-				return (
-					<div className='text-blue-500'>
-						<ReactLogoIcon size={48} />
-					</div>
-				);
-			}
-
-			default: {
-				return null;
-			}
-		}
-	};
+	// The loader ran at build time. Hydrate with its values, then switch to the visitor's date.
+	const { yearsSinceIStartedWebDevelopment, currentYear } = useHydrated()
+		? getDateDrivenValues(new Date())
+		: buildTimeDateValues;
 
 	return (
 		<>
@@ -192,7 +29,7 @@ const Index = () => {
 				<a
 					href='#About'
 					className={`inline-flex min-h-[44px] items-center rounded-sm px-1 font-kaushan-script text-3xl font-bold text-yellow italic ${focusOnDark}`}
-					onClick={(event) => handleNavClick(event, 'About')}
+					onClick={(event) => scrollToSection(event, 'About')}
 				>
 					Alex Machin
 				</a>
@@ -203,7 +40,7 @@ const Index = () => {
 							<a
 								href={`#${navLink.id}`}
 								className={`inline-flex min-h-[44px] items-center rounded-sm px-2 text-lg font-bold text-white uppercase hover:text-yellow sm:text-2xl ${focusOnDark}`}
-								onClick={(event) => handleNavClick(event, navLink.id)}
+								onClick={(event) => scrollToSection(event, navLink.id)}
 							>
 								{navLink.label}
 							</a>
@@ -230,14 +67,14 @@ const Index = () => {
 						<div className='mt-6 flex flex-wrap justify-center gap-3'>
 							<a
 								href='#Contact'
-								onClick={(event) => handleNavClick(event, 'Contact')}
+								onClick={(event) => scrollToSection(event, 'Contact')}
 								className={`inline-flex min-h-[44px] items-center rounded-lg bg-yellow px-6 text-lg font-bold text-black ${focusOnLight}`}
 							>
 								Get in touch
 							</a>
 							<a
 								href='#Projects'
-								onClick={(event) => handleNavClick(event, 'Projects')}
+								onClick={(event) => scrollToSection(event, 'Projects')}
 								className={`inline-flex min-h-[44px] items-center rounded-lg border-2 border-black px-6 text-lg font-bold text-black ${focusOnLight}`}
 							>
 								View projects
@@ -271,7 +108,7 @@ const Index = () => {
 					<h3 className='mt-12 mb-6 text-center text-2xl font-bold text-black'>What I bring</h3>
 
 					<ul className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-						{strengths?.map((strength) => (
+						{strengths.map((strength) => (
 							<li
 								key={strength.title}
 								className='rounded-lg border-2 border-gray-200 p-5 text-left'
@@ -285,7 +122,7 @@ const Index = () => {
 					<h3 className='mt-12 mb-6 text-center text-2xl font-bold text-black'>Tech I work with</h3>
 
 					<ul className='mx-auto flex max-w-3xl flex-wrap justify-center gap-2'>
-						{technologies?.map((technology) => (
+						{profile.technologies.map((technology) => (
 							<li
 								key={technology}
 								className='rounded-full bg-black px-4 py-2 text-base font-bold text-white'
@@ -306,7 +143,7 @@ const Index = () => {
 					</p>
 
 					<ul className='mt-8 grid grid-cols-1 gap-8 md:grid-cols-2'>
-						{projects?.map((project) => (
+						{projects.map((project) => (
 							<li className='flex h-full w-full rounded-lg bg-white p-4 sm:p-6' key={project.title}>
 								<div className='flex w-full flex-col'>
 									<img
@@ -326,22 +163,17 @@ const Index = () => {
 										<div>
 											<h4 className='pb-3 text-center text-lg font-bold text-black'>Links</h4>
 											<ul className='flex flex-wrap justify-center gap-2'>
-												{project?.links?.map(
-													(projectLink: ProjectLink, projectLinkIndex: number) => (
-														<li
-															key={`${project.title}-${projectLink.icon}-${projectLinkIndex}`}
-															className='min-w-32 flex-1'
+												{project.links.map((projectLink) => (
+													<li key={projectLink.href} className='min-w-32 flex-1'>
+														<a
+															href={projectLink.href}
+															className={`flex min-h-[44px] flex-col items-center justify-center rounded-sm p-2 text-center font-bold text-black underline ${focusOnLight}`}
 														>
-															<a
-																href={projectLink.link}
-																className={`flex min-h-[44px] flex-col items-center justify-center rounded-sm p-2 text-center font-bold text-black underline ${focusOnLight}`} // Prev's layout shift when the icons load/render
-															>
-																{getIcon(projectLink.icon)}
-																{projectLink.title}
-															</a>
-														</li>
-													)
-												) ?? 'No projects available'}
+															<projectLink.Icon size={48} />
+															{projectLink.title}
+														</a>
+													</li>
+												))}
 											</ul>
 										</div>
 									</div>
@@ -364,7 +196,7 @@ const Index = () => {
 						<a
 							href={profile.links.linkedin}
 							rel='noreferrer'
-							className={`inline-flex min-h-[44px] items-center rounded-lg bg-yellow px-6 text-lg font-bold text-black ${focusOnLight}`}
+							className={`inline-flex min-h-11 items-center rounded-lg bg-yellow px-6 text-lg font-bold text-black ${focusOnLight}`}
 						>
 							Message me on LinkedIn
 						</a>
@@ -378,7 +210,7 @@ const Index = () => {
 						<li>
 							<a
 								href={profile.links.github}
-								className={`flex h-12 w-12 items-center justify-center rounded-sm text-white ${focusOnDark}`}
+								className={`flex h-12 w-12 items-center justify-center rounded-sm ${focusOnDark}`}
 								rel='noreferrer'
 								aria-label='GitHub'
 								title='GitHub'
@@ -389,7 +221,7 @@ const Index = () => {
 						<li>
 							<a
 								href={profile.links.linkedin}
-								className={`flex h-12 w-12 items-center justify-center rounded-sm text-sky-500 ${focusOnDark}`}
+								className={`flex h-12 w-12 items-center justify-center rounded-sm ${focusOnDark}`}
 								rel='noreferrer'
 								aria-label='LinkedIn'
 								title='LinkedIn'

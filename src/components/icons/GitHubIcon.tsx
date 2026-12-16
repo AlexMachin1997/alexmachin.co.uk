@@ -1,6 +1,5 @@
 import type { IconProps } from './icons.types';
 
-// GitHub logo: the path styled-icons (MIT) shipped from its Boxicons set
 export const GitHubIcon = ({ size }: IconProps) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
@@ -10,7 +9,7 @@ export const GitHubIcon = ({ size }: IconProps) => (
 		fill='currentColor'
 		aria-hidden='true'
 		focusable='false'
-		className='inline-block overflow-hidden align-middle'
+		className='text-white'
 	>
 		<path
 			fillRule='evenodd'
