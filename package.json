@@ -8,7 +8,7 @@
 	"scripts": {
 		"dev": "vite dev --port 3000",
 		"build": "vite build",
-		"serve:static": "serve dist/client",
+		"preview": "vite build && serve dist/client --listen 4173",
 		"test:e2e": "playwright test",
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
