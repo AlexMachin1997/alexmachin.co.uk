@@ -131,9 +131,9 @@ export const loader = async () => {
 
 // Shared focus styles, so keyboard users can always see where they are
 const focusOnDark =
-	'rounded focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow';
+	'rounded-sm focus:outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow';
 const focusOnLight =
-	'rounded focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black';
+	'rounded-sm focus:outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black';
 
 const navLinks = [
 	{ id: 'About', label: 'About' },
@@ -197,11 +197,11 @@ const Index = () => {
 		<>
 			<nav
 				aria-label='Main'
-				className='fixed top-0 right-0 left-0 z-[1000000] flex flex-wrap items-center justify-around gap-x-4 bg-black px-2 pt-2 sm:py-2'
+				className='fixed top-0 right-0 left-0 z-1000000 flex flex-wrap items-center justify-around gap-x-4 bg-black px-2 pt-2 sm:py-2'
 			>
 				<a
 					href='#About'
-					className={`inline-flex min-h-[44px] items-center px-1 font-kaushan-script text-3xl font-bold italic text-yellow ${focusOnDark}`}
+					className={`inline-flex min-h-[44px] items-center px-1 font-kaushan-script text-3xl font-bold text-yellow italic ${focusOnDark}`}
 					onClick={(event) => handleNavClick(event, 'About')}
 				>
 					Alex Machin
@@ -212,7 +212,7 @@ const Index = () => {
 						<li key={navLink.id}>
 							<a
 								href={`#${navLink.id}`}
-								className={`inline-flex min-h-[44px] items-center px-2 text-lg font-bold uppercase text-white hover:text-yellow sm:text-2xl ${focusOnDark}`}
+								className={`inline-flex min-h-[44px] items-center px-2 text-lg font-bold text-white uppercase hover:text-yellow sm:text-2xl ${focusOnDark}`}
 								onClick={(event) => handleNavClick(event, navLink.id)}
 							>
 								{navLink.label}
@@ -230,7 +230,7 @@ const Index = () => {
 					<header className='mx-auto max-w-2xl py-6 text-center sm:py-10'>
 						<p className='mb-2 text-lg font-bold text-black'>Hi, I&apos;m</p>
 						{/* The name is the h1 so searches for "Alex Machin" match the page's main heading */}
-						<h1 className='text-4xl font-bold leading-tight text-black sm:text-5xl'>
+						<h1 className='text-4xl leading-tight font-bold text-black sm:text-5xl'>
 							{profile.name}
 						</h1>
 						<p className='mt-3 text-xl font-bold text-black sm:text-2xl'>{profile.jobTitle}</p>
@@ -340,7 +340,7 @@ const Index = () => {
 													(projectLink: ProjectLink, projectLinkIndex: number) => (
 														<li
 															key={`${project.title}-${projectLink.icon}-${projectLinkIndex}`}
-															className='min-w-[8rem] flex-1'
+															className='min-w-32 flex-1'
 														>
 															<a
 																href={projectLink.link}

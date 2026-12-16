@@ -1,3 +1,14 @@
+@import 'tailwindcss';
+
+@theme {
+	--breakpoint-sm: 562px;
+
+	--color-yellow: #ffdc00;
+	--color-black: #22222c;
+
+	--font-kaushan-script: 'Signika', 'sans-serif';
+}
+
 /*
  * Signika, self-hosted. Only the nav logo uses it (bold), so only the 700 weight ships.
  * Self-hosting removes a render-blocking third-party stylesheet. Licence: public/fonts/Signika-OFL.txt
@@ -9,7 +20,3 @@
 	font-display: swap;
 	src: url('/fonts/signika-latin-700-normal.woff2') format('woff2');
 }
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
