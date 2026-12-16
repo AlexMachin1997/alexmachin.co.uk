@@ -25,11 +25,11 @@ const Index = () => {
 		<>
 			<nav
 				aria-label='Main'
-				className='fixed top-0 right-0 left-0 z-1000000 flex flex-wrap items-center justify-around gap-x-4 bg-black px-2 pt-2 sm:py-2'
+				className='z-1000000 fixed top-0 right-0 left-0 flex flex-wrap items-center justify-around gap-x-4 bg-black px-2 pt-2 sm:py-2'
 			>
 				<a
 					href='#About'
-					className={`inline-flex min-h-[44px] items-center rounded-sm px-1 font-kaushan-script text-3xl font-bold text-yellow italic ${focusOnDark}`}
+					className={`font-kaushan-script text-yellow inline-flex min-h-[44px] items-center rounded-sm px-1 text-3xl font-bold italic ${focusOnDark}`}
 					onClick={(event) => scrollToSection(event, 'About')}
 				>
 					Alex Machin
@@ -40,7 +40,7 @@ const Index = () => {
 						<li key={navLink.id}>
 							<a
 								href={`#${navLink.id}`}
-								className={`inline-flex min-h-[44px] items-center rounded-sm px-2 text-lg font-bold text-white uppercase hover:text-yellow sm:text-2xl ${focusOnDark}`}
+								className={`hover:text-yellow inline-flex min-h-[44px] items-center rounded-sm px-2 text-lg font-bold uppercase text-white sm:text-2xl ${focusOnDark}`}
 								onClick={(event) => scrollToSection(event, navLink.id)}
 							>
 								{navLink.label}
@@ -58,7 +58,7 @@ const Index = () => {
 					<header className='mx-auto max-w-2xl py-6 text-center sm:py-10'>
 						<p className='mb-2 text-lg font-bold text-black'>Hi, I&apos;m</p>
 						{/* The name is the h1 so searches for "Alex Machin" match the page's main heading */}
-						<h1 className='text-4xl leading-tight font-bold text-black sm:text-5xl sm:leading-none'>
+						<h1 className='text-4xl font-bold leading-tight text-black sm:text-5xl sm:leading-none'>
 							{profile.name}
 						</h1>
 						<p className='mt-3 text-xl font-bold text-black sm:text-2xl'>{profile.jobTitle}</p>
@@ -69,7 +69,7 @@ const Index = () => {
 							<a
 								href='#Contact'
 								onClick={(event) => scrollToSection(event, 'Contact')}
-								className={`inline-flex min-h-[44px] items-center rounded-lg bg-yellow px-6 text-lg font-bold text-black ${focusOnLight}`}
+								className={`bg-yellow inline-flex min-h-[44px] items-center rounded-lg px-6 text-lg font-bold text-black ${focusOnLight}`}
 							>
 								Get in touch
 							</a>
@@ -190,14 +190,14 @@ const Index = () => {
 					<h2 className='text-center text-3xl font-medium text-black sm:text-4xl'>Contact</h2>
 
 					<p className='mt-3 mb-6 text-center text-lg text-black'>
-						Open to new roles? Get in touch on LinkedIn.
+						Want to connect or chat about a project ? Get in touch via LinkedIn.
 					</p>
 
 					<div className='flex justify-center'>
 						<a
 							href={profile.links.linkedin}
 							rel='noreferrer'
-							className={`inline-flex min-h-11 items-center rounded-lg bg-yellow px-6 text-lg font-bold text-black ${focusOnLight}`}
+							className={`min-h-11 bg-yellow inline-flex items-center rounded-lg px-6 text-lg font-bold text-black ${focusOnLight}`}
 						>
 							Message me on LinkedIn
 						</a>
