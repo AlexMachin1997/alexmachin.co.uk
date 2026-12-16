@@ -4,3 +4,9 @@ node_modules
 /public/build
 /.netlify
 .env
+
+# E2E: the Node build remix-serve runs, and Playwright's run output (baselines are committed)
+/build
+/test-results
+/playwright-report
+/blob-report

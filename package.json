@@ -11,6 +11,8 @@
 		"production": "npm run production:css && remix build",
 		"development": "cross-env NODE_ENV=development concurrently \"npm run development:css\" \"netlify dev\"",
 		"start": "cross-env NODE_ENV=production netlify dev",
+		"build:e2e": "npm run production:css && cross-env REMIX_TARGET=node remix build",
+		"test:e2e": "playwright test",
 		"lint": "eslint ./app/**/*.{js,tsx,jsx} --fix",
 		"prettier": "prettier --write ./app"
 	},
@@ -25,14 +27,16 @@
 		"styled-icons": "^10.45.0"
 	},
 	"devDependencies": {
-		"cross-env": "^7.0.3",
+		"@playwright/test": "^1.66.0",
 		"@remix-run/dev": "^1.4.3",
 		"@remix-run/eslint-config": "^1.4.3",
+		"@remix-run/serve": "^1.5.1",
 		"@types/react": "^17.0.24",
 		"@types/react-dom": "^17.0.9",
 		"@types/styled-components": "^5.1.25",
 		"autoprefixer": "^10.4.5",
 		"concurrently": "^7.1.0",
+		"cross-env": "^7.0.3",
 		"eslint": "^8.11.0",
 		"eslint-config-airbnb": "^19.0.0",
 		"eslint-config-prettier": "^8.3.0",
