@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { expectedFooterYear, expectedYearsOfExperience } from './dates';
+import { expectedFooterYear, expectedYearsOfExperience } from './utils/dates';
 
 // The date rules on their own, around the days the values change (spec AC5)
 test.describe('date-driven values', () => {

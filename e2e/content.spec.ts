@@ -1,14 +1,8 @@
 import { profile } from '../app/profile';
 
-import { expectedFooterYear, expectedYearsOfExperience } from './dates';
-import { expect, test } from './fixtures';
-
-// Project links live with the page content in the route, not in profile (decided 2026-12-16)
-const PROJECT_LINKS = [
-	{ name: 'React repository', href: 'https://github.com/AlexMachin1997/TheOpenMovieDB-React-Example' },
-	{ name: 'GraphQL repository', href: 'https://github.com/AlexMachin1997/TheOpenMovieDB-GraphQL-Example' },
-	{ name: 'React repository', href: 'https://github.com/AlexMachin1997/Shopping-List-Assistant-With-Expo' }
-];
+import { PROJECT_LINKS } from './utils/data';
+import { expectedFooterYear, expectedYearsOfExperience } from './utils/dates';
+import { expect, test } from './utils/fixtures';
 
 test.beforeEach(async ({ page }) => {
 	await page.goto('/');

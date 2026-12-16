@@ -1,46 +1,8 @@
-import type { Page } from '@playwright/test';
+import { NAV_SECTIONS, NAV_WIDTHS } from './utils/data';
+import { expect, test } from './utils/fixtures';
+import { headingPosition, waitForHydration } from './utils/nav';
 
-import { expect, test } from './fixtures';
-
-const SECTIONS = [
-	{ link: 'About', id: 'About' },
-	{ link: 'Projects', id: 'Projects' },
-	{ link: 'Contact', id: 'Contact' }
-];
-
-/**
- * Wait until React has hydrated the nav. Clicking earlier triggers the browser's own anchor jump,
- * which adds a #hash and would fail the test for the wrong reason. React (17 now, and the version
- * TanStack Start uses) attaches a __reactProps$… key to each element it hydrates.
- */
-const waitForHydration = async (page: Page) => {
-	await page.waitForFunction(() => {
-		const link = document.querySelector('nav a');
-		return link !== null && Object.keys(link).some((key) => key.startsWith('__reactProps'));
-	});
-};
-
-// Where the heading sits relative to the fixed nav and the viewport after the scroll
-const headingPosition = async (page: Page, sectionId: string) =>
-	page.evaluate((id) => {
-		const nav = document.querySelector('nav');
-		const heading = document.querySelector(`#${id} h1, #${id} h2`);
-
-		if (nav === null || heading === null) {
-			throw new Error(`nav or #${id} heading not found`);
-		}
-
-		const box = heading.getBoundingClientRect();
-
-		return {
-			headingTop: box.top,
-			headingBottom: box.bottom,
-			navBottom: nav.getBoundingClientRect().bottom,
-			viewportHeight: window.innerHeight
-		};
-	}, sectionId);
-
-for (const width of [375, 1280]) {
+for (const width of NAV_WIDTHS) {
 	test.describe(`nav at ${width}px`, () => {
 		test.use({ viewport: { width, height: 800 } });
 
@@ -49,7 +11,7 @@ for (const width of [375, 1280]) {
 			await waitForHydration(page);
 		});
 
-		for (const { link, id } of SECTIONS) {
+		for (const { link, id } of NAV_SECTIONS) {
 			test(`${link} scrolls its section into view below the nav, without a #hash`, async ({ page }) => {
 				// Start from the far end of the page, so every link has to move it
 				await page.evaluate(

@@ -1,6 +1,6 @@
 import { profile } from '../app/profile';
 
-import { expect, test } from './fixtures';
+import { expect, test } from './utils/fixtures';
 
 // The content type is matched by family, not exactly: after the migration these are static files
 // with whatever header Netlify sends.
