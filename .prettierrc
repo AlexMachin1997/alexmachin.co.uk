@@ -5,5 +5,7 @@
 	"semi": true,
 	"singleQuote": true,
 	"useTabs": true,
-	"jsxSingleQuote": true
+	"jsxSingleQuote": true,
+	"endOfLine": "lf",
+	"plugins": ["prettier-plugin-tailwindcss"]
 }

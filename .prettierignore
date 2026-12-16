@@ -1,0 +1,11 @@
+package-lock.json
+build/
+public/build/
+.netlify/
+.cache/
+test-results/
+playwright-report/
+app/styles/
+docs/
+.claude/
+blob-report/
