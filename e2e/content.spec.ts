@@ -35,8 +35,14 @@ test('the footer shows the current year', async ({ page }) => {
 test('the footer links to GitHub and LinkedIn', async ({ page }) => {
 	const footer = page.locator('footer');
 
-	await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', profile.links.github);
-	await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', profile.links.linkedin);
+	await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+		'href',
+		profile.links.github
+	);
+	await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+		'href',
+		profile.links.linkedin
+	);
 });
 
 test('the contact section links to LinkedIn', async ({ page }) => {

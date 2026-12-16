@@ -12,14 +12,19 @@ for (const width of NAV_WIDTHS) {
 		});
 
 		for (const { link, id } of NAV_SECTIONS) {
-			test(`${link} scrolls its section into view below the nav, without a #hash`, async ({ page }) => {
+			test(`${link} scrolls its section into view below the nav, without a #hash`, async ({
+				page
+			}) => {
 				// Start from the far end of the page, so every link has to move it
 				await page.evaluate(
 					(startAtBottom) => window.scrollTo(0, startAtBottom ? document.body.scrollHeight : 0),
 					id === 'About'
 				);
 
-				await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: link, exact: true }).click();
+				await page
+					.getByRole('navigation', { name: 'Main' })
+					.getByRole('link', { name: link, exact: true })
+					.click();
 
 				const position = await headingPosition(page, id);
 				expect(position.headingTop).toBeGreaterThanOrEqual(position.navBottom);
@@ -32,7 +37,10 @@ for (const width of NAV_WIDTHS) {
 		test('the name in the nav scrolls back to About, without a #hash', async ({ page }) => {
 			await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
-			await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Alex Machin' }).click();
+			await page
+				.getByRole('navigation', { name: 'Main' })
+				.getByRole('link', { name: 'Alex Machin' })
+				.click();
 
 			const position = await headingPosition(page, 'About');
 			expect(position.headingTop).toBeGreaterThanOrEqual(position.navBottom);

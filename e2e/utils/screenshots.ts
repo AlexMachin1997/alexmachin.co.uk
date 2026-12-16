@@ -22,7 +22,12 @@ export const freezeDateDrivenText = async (page: Page) => {
 
 	const replaced = await page.evaluate(
 		({ years, year, frozenYears, frozenYear }) => {
-			const replaceTextNode = (root: Element | null, find: string, nextStartsWith: string | null, value: string) => {
+			const replaceTextNode = (
+				root: Element | null,
+				find: string,
+				nextStartsWith: string | null,
+				value: string
+			) => {
 				if (root === null) {
 					return false;
 				}
@@ -40,7 +45,8 @@ export const freezeDateDrivenText = async (page: Page) => {
 				const match = textNodes.find(
 					(node, index) =>
 						node.textContent === find &&
-						(nextStartsWith === null || (textNodes[index + 1]?.textContent ?? '').startsWith(nextStartsWith))
+						(nextStartsWith === null ||
+							(textNodes[index + 1]?.textContent ?? '').startsWith(nextStartsWith))
 				);
 
 				if (match === undefined) {
