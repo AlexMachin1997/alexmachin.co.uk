@@ -1,11 +1,9 @@
-import type { ComponentType } from 'react';
-
-import type { IconProps } from '~/components/icons/icons.types';
+export type ProjectIconName = 'react' | 'graphql';
 
 export type ProjectLink = {
 	href: string;
 	title: string;
-	Icon: ComponentType<IconProps>;
+	icon: ProjectIconName;
 };
 
 export type Project = {

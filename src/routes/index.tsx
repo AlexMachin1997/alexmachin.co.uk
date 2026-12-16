@@ -2,6 +2,7 @@ import { createFileRoute, useHydrated } from '@tanstack/react-router';
 
 import { GitHubIcon } from '~/components/icons/GitHubIcon';
 import { LinkedInIcon } from '~/components/icons/LinkedInIcon';
+import { ProjectIcon } from '~/components/icons/ProjectIcon';
 import { navLinks } from '~/content/navLinks';
 import { projects } from '~/content/projects';
 import { strengths } from '~/content/strengths';
@@ -169,7 +170,7 @@ const Index = () => {
 															href={projectLink.href}
 															className={`flex min-h-[44px] flex-col items-center justify-center rounded-sm p-2 text-center font-bold text-black underline ${focusOnLight}`}
 														>
-															<projectLink.Icon size={48} />
+															<ProjectIcon icon={projectLink.icon} />
 															{projectLink.title}
 														</a>
 													</li>
