@@ -1,5 +1,5 @@
 [build]
-  command = "yarn production"
+  command = "npm run production"
   publish = "public"
 
 # Pin Node so Netlify changing its default can't silently break the Remix 1 server function.

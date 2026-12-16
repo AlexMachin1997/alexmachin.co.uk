@@ -58,7 +58,6 @@ As part of the README file it will describe and explain the following sections:
 - [react-dom](https://www.npmjs.com/package/react-dom)
 - [styled-components](https://www.npmjs.com/package/styled-components)
 - [styled-icons](https://www.npmjs.com/package/styled-icons)
-- [yup](https://www.npmjs.com/package/yup)
 
 ### Development Dependencies
 
@@ -88,7 +87,7 @@ As part of the README file it will describe and explain the following sections:
 
 - Clone the project to your development environment by using `git clone https://github.com/AlexMachin1997/alexmachin.co.uk.git`
 
-- Install all dependencies via using the "yarn" command in the command line
+- Install all dependencies by running `npm install`
 
 ## Contributing
 

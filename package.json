@@ -8,8 +8,8 @@
 	"scripts": {
 		"production:css": "tailwindcss -m -i ./styles/app.css -o app/styles/app.css --minify",
 		"development:css": "tailwindcss -w -i ./styles/app.css -o app/styles/app.css",
-		"production": "yarn production:css && remix build",
-		"development": "cross-env NODE_ENV=development concurrently \"yarn development:css\" \"netlify dev\"",
+		"production": "npm run production:css && remix build",
+		"development": "cross-env NODE_ENV=development concurrently \"npm run development:css\" \"netlify dev\"",
 		"start": "cross-env NODE_ENV=production netlify dev",
 		"lint": "eslint ./app/**/*.{js,tsx,jsx} --fix",
 		"prettier": "prettier --write ./app"
@@ -22,8 +22,7 @@
 		"react": "^17.0.2",
 		"react-dom": "^17.0.2",
 		"styled-components": "^5.3.5",
-		"styled-icons": "^10.45.0",
-		"yup": "^0.32.11"
+		"styled-icons": "^10.45.0"
 	},
 	"devDependencies": {
 		"cross-env": "^7.0.3",
@@ -51,7 +50,7 @@
 	"engines": {
 		"node": ">=14"
 	},
-	"resolutions": {
+	"overrides": {
 		"@remix-run/web-fetch": "^4.4.2"
 	}
 }

@@ -1,10 +1,7 @@
-import * as React from 'react';
+import type * as React from 'react';
 
-import * as yup from 'yup';
-
-import { useLoaderData, Form, useActionData, useTransition } from '@remix-run/react';
+import { useLoaderData } from '@remix-run/react';
 import { json } from '@remix-run/node';
-import type { ActionFunction } from '@remix-run/node';
 
 // TODO: Remove these dependencies once I find a better icon alternative
 import { ReactLogo, Github } from 'styled-icons/boxicons-logos';
@@ -37,11 +34,6 @@ type LoaderData = {
 	yearsSinceIStartedWebDevelopment: number;
 	currentYear: number;
 	projects: Project[];
-};
-
-type ActionData = {
-	errors?: { [key: string]: string } | null;
-	data?: string | null;
 };
 
 export const loader = async () => {
@@ -137,98 +129,6 @@ export const loader = async () => {
 	});
 };
 
-export const action: ActionFunction = async ({ request }) => {
-	// Get the formData
-	const formData = await request.formData();
-	const baseUrl = request.url;
-
-	const encode = (data: Object) =>
-		Object.keys(data)
-			.map((key: string) => {
-				// Attempt to get the form value
-				const foundValue = formData.get(key);
-
-				// foundValue must be of type string
-				if (typeof foundValue === 'string') {
-					return `${encodeURIComponent(key)}=${encodeURIComponent(foundValue)}`;
-				}
-
-				return '';
-			})
-			.filter((el) => el !== '')
-			.join('&');
-
-	// Parse the formData object
-	const parsedFormData: Object = Object.fromEntries(formData);
-
-	// Create the Form validation schema
-	const validationSchema = yup.object({
-		Name: yup.string().required('This is a required field'),
-		EmailAddress: yup
-			.string()
-			.email('You must provide a valid email')
-			.required('This is a required field'),
-		Message: yup.string().required('This is a required field')
-	});
-
-	// Validate the formData provided via "Yup"
-	try {
-		// Validate the formData against the provided schema, don't abort early validate all the possible fields at once.
-		await validationSchema.validate(parsedFormData, { abortEarly: false });
-	} catch (err: any) {
-		// This will hold the yup error message
-		let ValidationErrors = {} as { [key: string]: string };
-
-		// Loop through the yup errors provided
-		err.inner.forEach((error: { path: string; message: string }) => {
-			// If the error path exists update the ValidationErrors object with the path and error message.
-			if (error.path) {
-				ValidationErrors = {
-					...ValidationErrors,
-					[error.path]: error.message
-				};
-			}
-		});
-
-		return json<ActionData>({
-			errors: ValidationErrors
-		});
-	}
-
-	// Encode the formData to a string e.g. firstName=Alex&lastName=Machin etc
-	const encodedFormData: string = encode({ ...parsedFormData });
-
-	// Attempt to submit the Netlify form
-	try {
-		// Perform the request, 'Netlify' should handle this correctly when they host the site and in development it will just succeed.
-		const response = await fetch(`${baseUrl}/form-data`, {
-			method: 'POST',
-			body: encodedFormData,
-			headers: {
-				'Content-Type': 'application/x-www-form-urlencoded'
-			}
-		});
-
-		// If the network request status isn't 200 then we class it as a "failure"
-		if ((response?.status ?? 500) !== 200) {
-			throw Error('Something went wrong whilst trying to submit the form.');
-		}
-
-		// Return the empty response as this is a successful response.
-		return json<ActionData>({
-			errors: null,
-			data: 'Your message was successfully sent, I will get back to you shortly.'
-		});
-	} catch (err: any) {
-		console.log('Server error:', err?.message);
-		return json<ActionData>({
-			errors: {
-				message: err?.message ?? "'Something went wrong try again'"
-			}
-		});
-	}
-};
-
 // Shared focus styles, so keyboard users can always see where they are
 const focusOnDark =
 	'rounded focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow';
@@ -268,32 +168,6 @@ const Index = () => {
 	const { strengths, technologies, yearsSinceIStartedWebDevelopment, currentYear, projects } =
 		useLoaderData() as LoaderData;
 
-	// Handles any actions dispatched via Forms
-	const actionData = useActionData() as ActionData;
-
-	// Tracks our various action states
-	const transition = useTransition();
-
-	const state: 'idle' | 'success' | 'error' | 'submitting' = React.useMemo(() => {
-		// If the submission exists then it's a submitting status
-		if (transition.state === 'loading') {
-			return 'submitting';
-		}
-
-		// If there is some form of data from the action then it's a success status
-		if (actionData?.data) {
-			return 'success';
-		}
-
-		// If there is some errors then it's an error status
-		if (actionData?.errors) {
-			return 'error';
-		}
-
-		// If none of the above is met then it's an idle status
-		return 'idle';
-	}, [transition.state, actionData]);
-
 	// Map the icon name provided to icon
 	const getIcon = (icon: string): React.ReactNode | null => {
 		switch (icon) {
@@ -318,21 +192,6 @@ const Index = () => {
 			}
 		}
 	};
-
-	// Stores a reference to the Form, allows us to reset the values
-	const formRef = React.useRef<HTMLFormElement | null>(null);
-
-	// Stores a reference to the name field allow us to refocus to the value
-	const formNameFieldRef = React.useRef<HTMLInputElement | null>(null);
-
-	React.useEffect(() => {
-		if (state === 'success') {
-			formRef.current?.reset();
-		}
-	}, [state]);
-
-	const inputClassName =
-		'mt-1 w-full rounded-md border-2 border-gray-300 p-3 text-base text-black focus:border-black focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black';
 
 	return (
 		<>
@@ -508,123 +367,17 @@ const Index = () => {
 					<h2 className='text-center text-3xl font-medium text-black sm:text-4xl'>Contact</h2>
 
 					<p className='mt-3 mb-6 text-center text-lg text-black'>
-						Got a role or project in mind? Send me a message and I&apos;ll get back to you.
+						Open to new roles? Get in touch on LinkedIn.
 					</p>
 
-					{actionData?.errors?.message && (
-						<h3 role='alert' className='text-center text-2xl font-bold text-red-700'>
-							{actionData?.errors?.message ?? ''}
-						</h3>
-					)}
-
-					<Form
-						method='post'
-						action='/?index'
-						noValidate
-						ref={formRef}
-						aria-hidden={state === 'success'}
-						style={{ display: state === 'success' ? 'none' : 'block' }}
-						replace={false}
-						name='Contact_Me'
-						data-netlify='true'
-					>
-						<fieldset className='flex flex-col' disabled={state === 'submitting'}>
-							<input type='hidden' name='form-name' value='Contact_Me' />
-
-							<label className='hidden' htmlFor='bot-field'>
-								Don’t fill this out if you’re human: <input name='bot-field' />
-							</label>
-
-							<p className='pb-4 text-base text-gray-700'>
-								Fields marked <span className='font-bold text-red-700'>*</span> are required.
-							</p>
-
-							<label htmlFor='name' className='flex flex-col pb-4 text-left text-base'>
-								<span className='flex font-bold'>
-									Name
-									<span aria-hidden='true' className='pl-1 text-red-700'>
-										*
-									</span>
-								</span>
-								<input
-									id='name'
-									type='text'
-									placeholder='Your name'
-									name='Name'
-									autoComplete='name'
-									aria-required='true'
-									aria-invalid={(actionData?.errors?.Name ?? '') !== ''}
-									className={inputClassName}
-									ref={formNameFieldRef}
-								/>
-								{(actionData?.errors?.Name ?? '') !== '' && (
-									<p className='flex pt-1 text-base font-bold text-red-700'>
-										{actionData?.errors?.Name ?? ''}
-									</p>
-								)}
-							</label>
-
-							<label htmlFor='email' className='flex flex-col pb-4 text-left text-base'>
-								<span className='flex font-bold'>
-									Email Address
-									<span aria-hidden='true' className='pl-1 text-red-700'>
-										*
-									</span>
-								</span>
-								<input
-									id='email'
-									type='email'
-									placeholder='you@example.com'
-									name='EmailAddress'
-									autoComplete='email'
-									aria-required='true'
-									aria-invalid={(actionData?.errors?.EmailAddress ?? '') !== ''}
-									className={inputClassName}
-								/>
-								{(actionData?.errors?.EmailAddress ?? '') !== '' && (
-									<p className='flex pt-1 text-base font-bold text-red-700'>
-										{actionData?.errors?.EmailAddress ?? ''}
-									</p>
-								)}
-							</label>
-
-							<label htmlFor='message' className='flex flex-col pb-6 text-left text-base'>
-								<span className='flex font-bold'>
-									Message
-									<span aria-hidden='true' className='pl-1 text-red-700'>
-										*
-									</span>
-								</span>
-								<textarea
-									id='message'
-									placeholder='Your message'
-									name='Message'
-									rows={5}
-									aria-required='true'
-									aria-invalid={(actionData?.errors?.Message ?? '') !== ''}
-									className={inputClassName}
-								/>
-								{(actionData?.errors?.Message ?? '') !== '' && (
-									<p className='flex pt-1 text-base font-bold text-red-700'>
-										{actionData?.errors?.Message ?? ''}
-									</p>
-								)}
-							</label>
-
-							<button
-								type='submit'
-								className={`mx-auto min-h-[44px] w-full rounded-lg bg-yellow py-2 px-16 text-lg font-bold text-black disabled:opacity-60 sm:w-auto ${focusOnLight}`}
-								disabled={state === 'submitting'}
-							>
-								{state !== 'submitting' ? 'Submit' : 'Submitting....'}
-							</button>
-						</fieldset>
-					</Form>
-
-					<div aria-live='polite' style={{ display: state === 'success' ? 'block' : 'none' }}>
-						{actionData?.data && (
-							<h3 className='p-4 text-center text-2xl sm:text-3xl'>{actionData?.data ?? ''}</h3>
-						)}
+					<div className='flex justify-center'>
+						<a
+							href={profile.links.linkedin}
+							rel='noreferrer'
+							className={`inline-flex min-h-[44px] items-center rounded-lg bg-yellow px-6 text-lg font-bold text-black ${focusOnLight}`}
+						>
+							Message me on LinkedIn
+						</a>
 					</div>
 				</div>
 			</section>
