@@ -10,7 +10,7 @@ const FROZEN_YEARS = '7';
 const FROZEN_YEAR = '2026';
 
 // The nav is fixed, so it would sit over the top of whichever section is being captured
-export const HIDE_FIXED_NAV = path.join(__dirname, 'hide-fixed-nav.css');
+export const HIDE_FIXED_NAV = path.join(import.meta.dirname, 'hide-fixed-nav.css');
 
 /**
  * Swap just the two date-driven numbers for fixed values, so the baselines never go stale and the

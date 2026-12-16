@@ -22,7 +22,8 @@ export default defineConfig({
 	},
 	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 	webServer: {
-		command: `npm run build:e2e && cross-env PORT=${PORT} NODE_ENV=production remix-serve build`,
+		// The prerendered build, served as plain static files, the way Netlify serves it
+		command: `npm run build && npx serve dist/client --listen ${PORT} --no-clipboard`,
 		url: `http://localhost:${PORT}/`,
 		// A server left over from an earlier run fails the run instead of being tested by mistake
 		reuseExistingServer: false,

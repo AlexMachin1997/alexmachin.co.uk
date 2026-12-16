@@ -1,11 +1,11 @@
 {
-	// The E2E suite is type-checked on its own: Playwright's types need a newer TypeScript than the
-	// app's 4.7 (Symbol.asyncDispose), so library types are skipped here. Check with:
+	// The E2E suite is type-checked on its own, outside the app's Vite/bundler setup. Check with:
 	//   npx tsc -p e2e
 	"extends": "../tsconfig.json",
-	"include": ["./**/*.ts", "../playwright.config.ts", "../app/profile.ts"],
+	"include": ["./**/*.ts", "../playwright.config.ts", "../src/profile.ts"],
 	"exclude": [],
 	"compilerOptions": {
-		"skipLibCheck": true
+		"skipLibCheck": true,
+		"types": ["node"]
 	}
 }

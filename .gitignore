@@ -1,12 +1,11 @@
 node_modules
 
-/.cache
-/public/build
 /.netlify
+/.tanstack
+/dist
 .env
 
-# E2E: the Node build remix-serve runs, and Playwright's run output (baselines are committed)
-/build
+# E2E: Playwright's run output (baselines are committed)
 /test-results
 /playwright-report
 /blob-report

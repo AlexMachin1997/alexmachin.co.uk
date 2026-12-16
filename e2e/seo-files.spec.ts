@@ -1,4 +1,4 @@
-import { profile } from '../app/profile';
+import { profile } from '../src/profile';
 
 import { expect, test } from './utils/fixtures';
 

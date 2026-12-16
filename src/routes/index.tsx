@@ -1,14 +1,15 @@
 import type * as React from 'react';
 
-import { useLoaderData } from '@remix-run/react';
-import { json } from '@remix-run/node';
+import { createFileRoute } from '@tanstack/react-router';
 
-// TODO: Remove these dependencies once I find a better icon alternative
-import { ReactLogo, Github } from 'styled-icons/boxicons-logos';
-import { Graphql } from 'styled-icons/simple-icons';
-import { LinkedinWithCircle as LinkedIn } from 'styled-icons/entypo-social';
-
+import { GitHubIcon } from '~/components/icons/GitHubIcon';
+import { GraphQLIcon } from '~/components/icons/GraphQLIcon';
+import { LinkedInIcon } from '~/components/icons/LinkedInIcon';
+import { ReactLogoIcon } from '~/components/icons/ReactLogoIcon';
+import { useDateDrivenValues } from '~/hooks/useDateDrivenValues';
 import { profile } from '~/profile';
+import { getDateDrivenValues } from '~/utils/dateDrivenValues';
+import type { DateDrivenValues } from '~/utils/dateDrivenValues.types';
 
 type Strength = {
 	title: string;
@@ -31,12 +32,12 @@ type Project = {
 type LoaderData = {
 	strengths: Strength[];
 	technologies: string[];
-	yearsSinceIStartedWebDevelopment: number;
-	currentYear: number;
+	// Worked out when the page is prerendered; the browser then recalculates them from today's date
+	buildTimeDateValues: DateDrivenValues;
 	projects: Project[];
 };
 
-export const loader = async () => {
+const loader = (): LoaderData => {
 	// What I bring to a team
 	const strengths: Strength[] = [
 		{
@@ -73,7 +74,7 @@ export const loader = async () => {
 		}
 	];
 
-	// The tech I work with day to day (shared with the structured data in root.tsx)
+	// The tech I work with day to day (shared with the structured data in __root.tsx)
 	const technologies: string[] = [...profile.technologies];
 
 	const projects: Project[] = [
@@ -109,24 +110,12 @@ export const loader = async () => {
 		}
 	];
 
-	// Whole years since I started my first web development job (August 2019), e.g. Dec 2026 = 7
-	const startedWebDevelopment = new Date(2019, 7, 1);
-	const today = new Date();
-	const yearsSinceIStartedWebDevelopment =
-		today.getFullYear() -
-		startedWebDevelopment.getFullYear() -
-		(today.getMonth() < startedWebDevelopment.getMonth() ? 1 : 0);
-
-	// Get the current year e.g. 2022
-	const currentYear = today.getFullYear();
-
-	return json<LoaderData>({
+	return {
 		strengths,
 		technologies,
-		yearsSinceIStartedWebDevelopment,
-		currentYear,
+		buildTimeDateValues: getDateDrivenValues(new Date()),
 		projects
-	});
+	};
 };
 
 // Shared focus styles, so keyboard users can always see where they are
@@ -165,8 +154,9 @@ const Index = () => {
 	};
 
 	// Handles the page data setup
-	const { strengths, technologies, yearsSinceIStartedWebDevelopment, currentYear, projects } =
-		useLoaderData() as LoaderData;
+	const { strengths, technologies, buildTimeDateValues, projects } = Route.useLoaderData();
+	const { yearsSinceIStartedWebDevelopment, currentYear } =
+		useDateDrivenValues(buildTimeDateValues);
 
 	// Map the icon name provided to icon
 	const getIcon = (icon: string): React.ReactNode | null => {
@@ -174,7 +164,7 @@ const Index = () => {
 			case 'graphql': {
 				return (
 					<div className='text-pink-600'>
-						<Graphql size='48' />
+						<GraphQLIcon size={48} />
 					</div>
 				);
 			}
@@ -182,7 +172,7 @@ const Index = () => {
 			case 'react': {
 				return (
 					<div className='text-blue-500'>
-						<ReactLogo size='48' />
+						<ReactLogoIcon size={48} />
 					</div>
 				);
 			}
@@ -393,7 +383,7 @@ const Index = () => {
 								aria-label='GitHub'
 								title='GitHub'
 							>
-								<Github size='40' />
+								<GitHubIcon size={40} />
 							</a>
 						</li>
 						<li>
@@ -404,7 +394,7 @@ const Index = () => {
 								aria-label='LinkedIn'
 								title='LinkedIn'
 							>
-								<LinkedIn size='40' />
+								<LinkedInIcon size={40} />
 							</a>
 						</li>
 					</ul>
@@ -414,4 +404,5 @@ const Index = () => {
 		</>
 	);
 };
-export default Index;
+
+export const Route = createFileRoute('/')({ loader, component: Index });

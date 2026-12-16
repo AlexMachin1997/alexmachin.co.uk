@@ -96,7 +96,7 @@ export default [
 	},
 
 	{
-		files: ['app/routes/**'],
+		files: ['src/routes/**'],
 		rules: {
 			'react-refresh/only-export-components': 'off'
 		}
@@ -104,21 +104,14 @@ export default [
 	{
 		ignores: [
 			'**/node_modules/**',
-			'build/**',
-			'public/build/**',
+			'dist/**',
+			'.tanstack/**',
 			'.netlify/**',
-			'.cache/**',
 			'test-results/**',
 			'playwright-report/**',
-			'app/styles/**',
 			'e2e/**',
 			'playwright.config.ts',
-			'app/entry.client.tsx',
-			'app/entry.server.tsx',
-			'app/root.tsx',
-			'server.js',
-			'remix.config.js',
-			'remix.env.d.ts'
+			'src/routeTree.gen.ts'
 		]
 	}
 ];

@@ -1,4 +1,4 @@
-import { profile } from '../app/profile';
+import { profile } from '../src/profile';
 
 import { PROJECT_LINKS } from './utils/data';
 import { expectedFooterYear, expectedYearsOfExperience } from './utils/dates';

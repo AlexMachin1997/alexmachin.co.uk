@@ -1,20 +1,11 @@
+# The whole site is prerendered to static files at build time, so Netlify serves dist/client from its
+# CDN and runs no function. An unknown path gets Netlify's own 404 page and status.
 [build]
-  command = "npm run production"
-  publish = "public"
+  command = "npm run build"
+  publish = "dist/client"
 
-[dev]
-  command = "remix watch"
-  port = 3000
-
-[[redirects]]
-  from = "/*"
-  to = "/.netlify/functions/server"
-  status = 200
-
+# Vite fingerprints everything under /assets, so it never changes at the same URL
 [[headers]]
-  for = "/build/*"
+  for = "/assets/*"
   [headers.values]
-    "Cache-Control" = "public, max-age=31536000, s-maxage=31536000"
-
-[functions]
-  node_bundler = "nft"
+    "Cache-Control" = "public, max-age=31536000, immutable"

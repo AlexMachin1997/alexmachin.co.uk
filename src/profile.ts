@@ -1,6 +1,6 @@
 /**
  * Single source of truth for Alex's details. The page content, the meta/share tags and the
- * structured data (JSON-LD) in root.tsx all read from here, so a change only happens once.
+ * structured data (JSON-LD) in routes/__root.tsx all read from here, so a change only happens once.
  */
 
 const siteOrigin = 'https://www.alexmachin.co.uk';

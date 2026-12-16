@@ -8,5 +8,5 @@
 	"jsxSingleQuote": true,
 	"endOfLine": "lf",
 	"plugins": ["prettier-plugin-tailwindcss"],
-	"tailwindStylesheet": "./styles/app.css"
+	"tailwindStylesheet": "./src/styles/app.css"
 }
