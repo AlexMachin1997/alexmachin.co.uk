@@ -131,9 +131,9 @@ export const loader = async () => {
 
 // Shared focus styles, so keyboard users can always see where they are
 const focusOnDark =
-	'rounded-sm focus:outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow';
+	'focus:outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow';
 const focusOnLight =
-	'rounded-sm focus:outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black';
+	'focus:outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black';
 
 const navLinks = [
 	{ id: 'About', label: 'About' },
@@ -201,7 +201,7 @@ const Index = () => {
 			>
 				<a
 					href='#About'
-					className={`inline-flex min-h-[44px] items-center px-1 font-kaushan-script text-3xl font-bold text-yellow italic ${focusOnDark}`}
+					className={`inline-flex min-h-[44px] items-center rounded-sm px-1 font-kaushan-script text-3xl font-bold text-yellow italic ${focusOnDark}`}
 					onClick={(event) => handleNavClick(event, 'About')}
 				>
 					Alex Machin
@@ -212,7 +212,7 @@ const Index = () => {
 						<li key={navLink.id}>
 							<a
 								href={`#${navLink.id}`}
-								className={`inline-flex min-h-[44px] items-center px-2 text-lg font-bold text-white uppercase hover:text-yellow sm:text-2xl ${focusOnDark}`}
+								className={`inline-flex min-h-[44px] items-center rounded-sm px-2 text-lg font-bold text-white uppercase hover:text-yellow sm:text-2xl ${focusOnDark}`}
 								onClick={(event) => handleNavClick(event, navLink.id)}
 							>
 								{navLink.label}
@@ -230,7 +230,7 @@ const Index = () => {
 					<header className='mx-auto max-w-2xl py-6 text-center sm:py-10'>
 						<p className='mb-2 text-lg font-bold text-black'>Hi, I&apos;m</p>
 						{/* The name is the h1 so searches for "Alex Machin" match the page's main heading */}
-						<h1 className='text-4xl leading-tight font-bold text-black sm:text-5xl'>
+						<h1 className='text-4xl leading-tight font-bold text-black sm:text-5xl sm:leading-none'>
 							{profile.name}
 						</h1>
 						<p className='mt-3 text-xl font-bold text-black sm:text-2xl'>{profile.jobTitle}</p>
@@ -344,7 +344,7 @@ const Index = () => {
 														>
 															<a
 																href={projectLink.link}
-																className={`flex min-h-[44px] flex-col items-center justify-center p-2 text-center font-bold text-black underline ${focusOnLight}`} // Prev's layout shift when the icons load/render
+																className={`flex min-h-[44px] flex-col items-center justify-center rounded-sm p-2 text-center font-bold text-black underline ${focusOnLight}`} // Prev's layout shift when the icons load/render
 															>
 																{getIcon(projectLink.icon)}
 																{projectLink.title}
@@ -388,7 +388,7 @@ const Index = () => {
 						<li>
 							<a
 								href={profile.links.github}
-								className={`flex h-12 w-12 items-center justify-center text-white ${focusOnDark}`}
+								className={`flex h-12 w-12 items-center justify-center rounded-sm text-white ${focusOnDark}`}
 								rel='noreferrer'
 								aria-label='GitHub'
 								title='GitHub'
@@ -399,7 +399,7 @@ const Index = () => {
 						<li>
 							<a
 								href={profile.links.linkedin}
-								className={`flex h-12 w-12 items-center justify-center text-sky-500 ${focusOnDark}`}
+								className={`flex h-12 w-12 items-center justify-center rounded-sm text-sky-500 ${focusOnDark}`}
 								rel='noreferrer'
 								aria-label='LinkedIn'
 								title='LinkedIn'
