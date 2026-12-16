@@ -1,25 +1,18 @@
+# The whole site is prerendered to static files at build time, so Netlify serves dist/client from its
+# CDN and runs no function. An unknown path gets Netlify's own 404 page and status.
 [build]
-  command = "yarn production"
-  publish = "public"
+  command = "npm run build"
+  publish = "dist/client"
 
-# Pin Node so Netlify changing its default can't silently break the Remix 1 server function.
-# (Remix 1 needs @remix-run/web-fetch 4.4+ on Node 20+, see "resolutions" in package.json.)
-[build.environment]
-  NODE_VERSION = "22"
+# Google Analytics is for production only. These override the UI value, and an empty ID leaves GA out.
+[context.deploy-preview.environment]
+  GOOGLE_ANALYTICS_TAG_CODE = ""
 
-[dev]
-  command = "remix watch"
-  port = 3000
+[context.branch-deploy.environment]
+  GOOGLE_ANALYTICS_TAG_CODE = ""
 
-[[redirects]]
-  from = "/*"
-  to = "/.netlify/functions/server"
-  status = 200
-
+# Vite fingerprints everything under /assets, so it never changes at the same URL
 [[headers]]
-  for = "/build/*"
+  for = "/assets/*"
   [headers.values]
-    "Cache-Control" = "public, max-age=31536000, s-maxage=31536000"
-
-[functions]
-  node_bundler = "nft"
+    "Cache-Control" = "public, max-age=31536000, immutable"

@@ -1,0 +1,10 @@
+package-lock.json
+dist/
+.tanstack/
+src/routeTree.gen.ts
+.netlify/
+test-results/
+playwright-report/
+docs/
+.claude/
+blob-report/

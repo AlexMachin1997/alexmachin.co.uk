@@ -1,57 +1,51 @@
 {
 	"name": "alexmachin.co.uk",
 	"private": true,
+	"type": "module",
 	"description": "",
 	"license": "",
 	"sideEffects": false,
-	"main": "server.js",
 	"scripts": {
-		"production:css": "tailwindcss -m -i ./styles/app.css -o app/styles/app.css --minify",
-		"development:css": "tailwindcss -w -i ./styles/app.css -o app/styles/app.css",
-		"production": "yarn production:css && remix build",
-		"development": "cross-env NODE_ENV=development concurrently \"yarn development:css\" \"netlify dev\"",
-		"start": "cross-env NODE_ENV=production netlify dev",
-		"lint": "eslint ./app/**/*.{js,tsx,jsx} --fix",
-		"prettier": "prettier --write ./app"
+		"dev": "vite dev --port 3000",
+		"build": "vite build",
+		"preview": "vite build && serve dist/client --listen 4173",
+		"test:e2e": "playwright test",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@netlify/functions": "^0.10.0",
-		"@remix-run/netlify": "^1.4.3",
-		"@remix-run/node": "^1.4.3",
-		"@remix-run/react": "^1.4.3",
-		"react": "^17.0.2",
-		"react-dom": "^17.0.2",
-		"styled-components": "^5.3.5",
-		"styled-icons": "^10.45.0",
-		"yup": "^0.32.11"
+		"@tanstack/react-router": "^1.171.0",
+		"@tanstack/react-start": "^1.170.1",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
-		"cross-env": "^7.0.3",
-		"@remix-run/dev": "^1.4.3",
-		"@remix-run/eslint-config": "^1.4.3",
-		"@types/react": "^17.0.24",
-		"@types/react-dom": "^17.0.9",
-		"@types/styled-components": "^5.1.25",
-		"autoprefixer": "^10.4.5",
-		"concurrently": "^7.1.0",
-		"eslint": "^8.11.0",
-		"eslint-config-airbnb": "^19.0.0",
-		"eslint-config-prettier": "^8.3.0",
-		"eslint-plugin-import": "^2.25.3",
-		"eslint-plugin-jsx-a11y": "^6.5.1",
-		"eslint-plugin-prettier": "^4.0.0",
-		"eslint-plugin-react": "^7.27.0",
-		"eslint-plugin-react-hooks": "^4.3.0",
-		"postcss": "^8.4.13",
-		"prettier": "^2.5.1",
-		"prettier-plugin-tailwindcss": "^0.1.8",
-		"tailwindcss": "^3.0.24",
-		"typescript": "^4.5.5"
+		"@eslint/js": "^9.39.5",
+		"@playwright/test": "^1.66.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^24.19.5",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.1",
+		"eslint": "^9.39.5",
+		"eslint-config-prettier": "^10.2.0",
+		"eslint-plugin-jsx-a11y": "^6.10.2",
+		"eslint-plugin-react": "^7.37.5",
+		"eslint-plugin-react-hooks": "^5.2.0",
+		"eslint-plugin-react-refresh": "^0.4.26",
+		"globals": "^16.5.0",
+		"prettier": "^3.10.3",
+		"prettier-plugin-tailwindcss": "^0.8.1",
+		"serve": "^14.2.8",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.76.0",
+		"vite": "^8.4.4"
 	},
 	"engines": {
-		"node": ">=14"
-	},
-	"resolutions": {
-		"@remix-run/web-fetch": "^4.4.2"
+		"node": ">=24"
 	}
 }

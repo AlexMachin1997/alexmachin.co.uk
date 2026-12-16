@@ -1,6 +1,11 @@
 node_modules
 
-/.cache
-/public/build
 /.netlify
+/.tanstack
+/dist
 .env
+
+# E2E: Playwright's run output (baselines are committed)
+/test-results
+/playwright-report
+/blob-report
