@@ -4,6 +4,13 @@
   command = "npm run build"
   publish = "dist/client"
 
+# Google Analytics is for production only. These override the UI value, and an empty ID leaves GA out.
+[context.deploy-preview.environment]
+  GOOGLE_ANALYTICS_TAG_CODE = ""
+
+[context.branch-deploy.environment]
+  GOOGLE_ANALYTICS_TAG_CODE = ""
+
 # Vite fingerprints everything under /assets, so it never changes at the same URL
 [[headers]]
   for = "/assets/*"
