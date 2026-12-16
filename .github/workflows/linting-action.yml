@@ -1,40 +1,27 @@
-# Job name
-name: Application linting
+name: Lint, format and type-check
 
-# When the to run the greeting
-on: [pull_request]
+on:
+  pull_request:
+  push:
 
-# Jobs to run for the action (You can have multiple actions in one file)
 jobs:
-  run-linters:
-    # Job display name
-    name: Linting Action
-
-    # Runs on a Linux based OS
+  checks:
     runs-on: ubuntu-latest
-
-    # Steps involved for this particular task
     steps:
-      # Checks out the repository and enables the use of commands made available in the project ie npm run
-      - name: Checkout Git repository
-        uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      # Configure Node and npm's download cache
-      - name: Setup Node.js version
-        uses: actions/setup-node@v3
+      - uses: actions/setup-node@v4
         with:
-          node-version: 16
-          cache: 'npm'
+          node-version-file: .nvmrc
+          cache: npm
 
-      # Installs the exact dependency tree from package-lock.json e.g. prettier, eslint etc
-      - name: Install npm dependencies
-        run: 'npm ci'
+      - run: npm ci
 
-      # Run the linting action
-      - name: Run linters
-        uses: wearerequired/lint-action@v2
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }} # Authorizes the github action via a Github token which is for this repo only (Generated automatically)
-          eslint: true # Enables eslint
-          prettier: true # Enables prettier to prettieifer the code when commiting and spots any violations
-          auto_fix: false # Auto fixes an prettier or eslint violations
+      - name: Lint
+        run: npm run lint
+
+      - name: Format
+        run: npm run format:check
+
+      - name: Type-check
+        run: npm run typecheck
